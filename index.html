@@ -7,7 +7,7 @@
 <meta name="description" content="Edward Rebutoc: graphic and UI/UX design, and photography.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #FDFDFD;
@@ -15,8 +15,8 @@
     --muted: #5E5E5E;
     --line: #E6E6E6;
     --ground: #0F0E13;
-    --pink: #FF4FA3;
-    --blue: #4C84FF;
+    --orange: #FF5A1F;
+    --teal: #13B5AE;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --mono: 'Spline Sans Mono', ui-monospace, monospace;
   }
@@ -26,14 +26,14 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Jost', system-ui, sans-serif;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
   }
   ::selection { background: var(--ink); color: var(--paper); }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
   .mono { font-family: var(--mono); letter-spacing: -0.02em; }
 
   header {
@@ -45,11 +45,10 @@
   }
   h1 {
     margin: 0;
-    font-size: clamp(3rem, 9vw, 7.5rem);
-    line-height: 0.85;
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    text-transform: uppercase;
+    font-size: clamp(3.25rem, 10vw, 8.5rem);
+    line-height: 0.86;
+    font-weight: 800;
+    letter-spacing: -0.05em;
   }
   .tagline { margin: 18px 0 0; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; }
   .contact { text-align: right; font-size: 0.9rem; line-height: 1.8; }
@@ -84,9 +83,8 @@
     margin: 0;
     font-size: clamp(2.25rem, 11cqi, 5.5rem);
     line-height: 0.9;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: -0.045em;
   }
   .tile-sub { margin: 10px 0 0; font-size: 0.85rem; text-transform: uppercase; }
   .arrow {
@@ -125,25 +123,24 @@
   }
   .tile-design .tile-label { color: #9B97A8; }
   .tile-design .tile-sub { color: #9B97A8; }
-  .tile-design .arrow { color: var(--pink); }
-  .tile-design:hover .arrow, .tile-design:focus-visible .arrow { background: var(--pink); color: var(--ground); }
+  .tile-design .arrow { color: var(--orange); }
+  .tile-design:hover .arrow, .tile-design:focus-visible .arrow { background: var(--orange); color: var(--ground); }
 
   .layer { position: relative; display: inline-block; padding: 2px 8px 0 4px; }
-  .layer .tile-name { color: var(--pink); position: relative; }
-  .layer .tile-name::after {
+  .layer .tile-name { color: var(--orange); position: relative; z-index: 1; }
+  .layer .tile-name::before {
     content: attr(data-text);
-    position: absolute; inset: 0;
-    color: var(--blue);
-    mix-blend-mode: screen;
-    transform: translate(0.05em, 0.035em);
+    position: absolute; inset: 0; z-index: -1;
+    color: var(--teal);
+    transform: translate(0.04em, 0.03em);
     transition: transform 1s var(--ease);
   }
-  .tile-design:hover .tile-name::after, .tile-design:focus-visible .tile-name::after { transform: translate(0.01em, 0.006em); }
-  .sel { position: absolute; inset: -1px; border: 1px solid var(--blue); pointer-events: none; }
-  .sel i { position: absolute; width: 8px; height: 8px; background: var(--ground); border: 1px solid var(--blue); }
+  .tile-design:hover .tile-name::before, .tile-design:focus-visible .tile-name::before { transform: translate(0.014em, 0.01em); }
+  .sel { position: absolute; inset: -1px; border: 1px solid var(--teal); pointer-events: none; }
+  .sel i { position: absolute; width: 8px; height: 8px; background: var(--ground); border: 1px solid var(--teal); }
   .sel i:nth-child(1) { top: -4px; left: -4px; } .sel i:nth-child(2) { top: -4px; right: -4px; }
   .sel i:nth-child(3) { bottom: -4px; left: -4px; } .sel i:nth-child(4) { bottom: -4px; right: -4px; }
-  .layer-name { position: absolute; left: 0; top: -22px; font: 11px/1 var(--mono); color: var(--pink); white-space: nowrap; }
+  .layer-name { position: absolute; left: 0; top: -22px; font: 11px/1 var(--mono); color: var(--teal); white-space: nowrap; }
 
   /* Photography tile: one of Edward's own frames, full bleed */
   .tile-photo { color: #fff; background: #222; }
@@ -178,7 +175,7 @@
 <body>
   <header>
     <div>
-      <h1>Edward<br>Rebutoc</h1>
+      <h1>Edward Rebutoc</h1>
       <p class="tagline mono">Graphic &amp; UI/UX design · Photography</p>
     </div>
     <div class="contact">

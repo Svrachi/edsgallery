@@ -18,7 +18,10 @@ Clients come first, but the site is still a personal portfolio, not a services s
 Edward Rebutoc's personal site for two separate fields: **graphic design / UI/UX** and **photography**. The two are kept separate on purpose (confirmed):
 
 - **Landing page (`/`):** leads with Edward's name and sends visitors into one field or the other. Nothing more.
-- **Design portfolio (`/design/`):** a small, curated set of his best projects, especially UI/UX. Each project is shown through finished visuals with a short "cliff notes" write-up of what the project or product was. There are no long case studies (confirmed).
+- **Design portfolio (`/design/`):** two parts (confirmed).
+  - **UI/UX** is the main showcase: a small, curated set of his best projects, each shown through finished visuals with a short "cliff notes" write-up of what the project or product was. There are no long case studies.
+  - **Graphic design** is a plain gallery, like the photography page, with no write-ups.
+  - Name and contact details sit at the top. The UI/UX projects scroll sideways, with 2–3 fully visible and the rest peeking in from the side.
 - **Photography (`/photography/`):** the existing "Ed's Gallery" page, one place for everything he shoots, browsable by category.
 
 In both fields the site shows range and quality, and a visit should be able to end in a direct inquiry. Success means a visitor who likes the work can reach Edward easily.
@@ -35,7 +38,7 @@ One person who both designs and photographs, presenting each discipline on its o
 ## Operating Context
 
 - Edward publishes photos by dropping them into a category folder in this GitHub repository. Nothing else is needed.
-- Edward publishes design projects the same way (confirmed): one folder per project with its images and short text files. Each project has a brief write-up, and each image can carry its own short note.
+- Edward publishes design work the same way (confirmed). Each UI/UX project is a folder in `design/ui-ux/` with its images and short text files: a brief write-up per project, and an optional short note per image. Graphic design pieces are images dropped into `design/graphic/`.
 - A GitHub Action (`.github/workflows/compress.yml`) resizes any image over 500KB to a 1920px long edge and about 500KB, then commits the result.
 - At runtime the page reads the repository tree from the GitHub API (`Svrachi/edsgallery`, branch `main`) and builds the gallery from whatever it finds.
 - Visitors browse on desktop and mobile, open photos full screen, and contact Edward by email or phone.
@@ -44,7 +47,7 @@ One person who both designs and photographs, presenting each discipline on its o
 
 - **Must stay (confirmed):**
   - The two fields stay separate, reached from one landing page.
-  - Folder-drop publishing: adding a photo to `images/<Category>/` publishes it with no code edit, and adding a project folder publishes a design project the same way.
+  - Folder-drop publishing: adding a photo to `images/<Category>/` publishes it with no code edit, and adding a project folder to `design/ui-ux/` or an image to `design/graphic/` publishes design work the same way.
   - Static, free hosting: plain HTML/CSS/JS, no build step, no paid platform.
   - Categories: Portraits, Travel, Street, Corporate / Events (folders `images/Portraits`, `images/Travel`, `images/Street`, `images/Corporate`).
   - Contact by direct email and phone link, not a booking form.
@@ -57,7 +60,7 @@ One person who both designs and photographs, presenting each discipline on its o
 
 - Site-wide name: **Edward Rebutoc** (confirmed), leading the landing page.
 - **Ed's Gallery** stays the name of the photography side. Byline: "Photography & Visual Artistry".
-- The three pages should feel related (confirmed). The photography page keeps roughly its current look; the design portfolio is allowed to be more elaborate, since it is itself a sample of his design skill.
+- The three pages should feel related (confirmed). The photography page keeps roughly its current look; the design portfolio is a little more elaborate, since it is itself a sample of his design skill, but subtle overall, with only a few bold elements (confirmed).
 - Voice: first person, plain and friendly ("Hi, I'm Edward…"). Edward speaks for himself, with no agency "we".
 - Contact details already live on the page (contact modal in `index.html`). Reuse them; don't change them.
 

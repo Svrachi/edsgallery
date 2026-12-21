@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960">
+<rect width="960" height="960" fill="#E86A4A"/>
+<circle cx="390" cy="365" r="240" fill="#F4F1EA"/>
+<rect x="160" y="480" width="350" height="350" fill="#151515"/>
+<text x="80" y="870" font-family="sans-serif" font-size="72" font-weight="800" fill="#F4F1EA" letter-spacing="-2">POSTER 02</text>
+<text x="880" y="920" font-family="monospace" font-size="14" letter-spacing="2" fill="#E0457B" text-anchor="end">PLACEHOLDER</text>
+</svg>

@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - 'images/**'
-      - 'design/projects/**'
+      - 'design/**'
   workflow_dispatch:
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
         run: |
           shopt -s globstar nullglob
           
-          for img in images/**/*.{jpg,jpeg,png,JPG,JPEG,PNG} design/projects/**/*.{jpg,jpeg,png,JPG,JPEG,PNG}; do
+          for img in images/**/*.{jpg,jpeg,png,JPG,JPEG,PNG} design/**/*.{jpg,jpeg,png,JPG,JPEG,PNG}; do
             size=$(stat -c%s "$img")
             
             if [ "$size" -gt 512000 ]; then

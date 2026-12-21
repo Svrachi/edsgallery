@@ -15,14 +15,14 @@ Constraints: static, no build; folder-drop publishing (`design/projects/<slug>/a
 
 ## Direction contract
 
-THESIS: The design portfolio is a design file you can walk through: frames on a dark canvas, selection boxes and layer lists, every visual pulled through a two-ink risograph print. It refuses the default card-grid portfolio. The landing plays the usual name-plus-two-tiles split straight (user's pick).
+THESIS: A quiet dark design portfolio where only a few things are loud: the name, printed in orange over a teal plate inside a selected text box, and the UI/UX previews in two-ink riso that turn true colour on hover. It refuses both the busy design-app costume (v1, rejected as "way too crazy") and the generic card grid.
 
-OWN-WORLD: Near-black ink ground with dot grid and rulers; two riso inks, fluorescent pink and aqua, misregistered; aqua is the selection/bounding-box colour, pink the label and frame-name colour; grain over everything; Jost uppercase display, Spline Sans Mono for measurements, coordinates and labels.
+OWN-WORLD: Near-black ground, one hairline line colour, muted secondary text; orange #FF5A1F and teal #13B5AE as the only accents; Hanken Grotesk for everything, Spline Sans Mono only for measurements, meta and counts; selection box with handles and a W×H tag as the single design-app trace.
 
-STORY: Visitor lands, picks Design or Photography. On Design they scan frames on the canvas or the Layers list, hover a frame to see it selected and printed in true colour, read the cliff notes in the Properties panel, open a visual full-size, then contact Edward.
+STORY: Visitor sees the name and contact, scans 2–3 UI/UX projects with short notes, scrolls sideways for more, opens one full size, browses the graphic gallery, then emails.
 
-FIRST VIEWPORT: Desktop: thin toolbar (home link, file name, contact); left Layers panel; canvas with rulers and a huge selected text layer "Design work" with handles and a W×H tag, intro line under it, first project frame starting below the fold line; right Properties panel. Mobile: toolbar plus canvas, panels folded inline.
+FIRST VIEWPORT: Slim top bar (home, UI/UX, Graphic, Photography). Name in one line with selection box, lede under it, contact right. UI/UX row starts above the fold: 2–3 cards fully visible, the next peeking from the right, arrow buttons on the section head.
 
-FORM: seed: none (pinned) — "make use of bounding boxes and usual design application UI tendencies, but mix them with a risograph effect/filter. Preferrably something duo-tone. I want the website to be dark mode." Landing: "C would probably be the best pick" (The usual).
+FORM: seed: none (pinned) — "subtle in general but with a few bold elements … the preview with a few short writeups", "my name, contact details, and a quick list of all my works (scrollable) … at least 2-3 works immediately visible while the rest is just peeking over from the side"; riso "only on bold moments" and "keep on previews"; orange + teal; Hanken Grotesk.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
