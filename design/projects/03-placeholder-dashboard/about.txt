@@ -1,0 +1,6 @@
+title: Placeholder: Web dashboard
+type: UI/UX · Web app
+year: 2025
+role: Product design
+
+Placeholder project, not real work. Replace with a real product: what it does, who uses it, and which screens you designed.
