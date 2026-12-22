@@ -18,11 +18,10 @@
     --orange: #FF5A1F;
     --pad: 24px;
     --gap: 24px;
-    --big: clamp(3rem, 6.6vw, 6rem);
+    --big: clamp(2.75rem, 6.6vw, 6rem);
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--paper);
@@ -40,86 +39,81 @@
   .icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .year { font-family: 'Spline Sans Mono', ui-monospace, monospace; letter-spacing: -0.03em; color: var(--muted); }
 
-  h1, h2 { font-size: var(--big); line-height: 0.9; font-weight: 500; letter-spacing: -0.04em; }
-
-  /* ---------- Opening screen: who, contact, four works ---------- */
-  .open {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 calc(var(--gap) * 2);
-    min-height: 100svh;
-    padding: 0 var(--pad) 28px;
+  /* ---------- Two sides: details stay put, work scrolls ---------- */
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .who {
+    position: sticky; top: 0; align-self: start;
+    display: flex; flex-direction: column;
+    height: 100svh;
+    padding: 0 var(--gap) 28px var(--pad);
+    overflow-y: auto;
   }
-  /* Column lines */
-  .open::before, .open::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
-  .open::before { left: calc((100% - 2 * var(--pad) - 4 * var(--gap)) / 3 + var(--pad) + var(--gap)); }
-  .open::after { right: calc((100% - 2 * var(--pad) - 4 * var(--gap)) / 3 + var(--pad) + var(--gap)); }
+  .side { position: relative; min-width: 0; min-height: 100svh; padding: 24px var(--pad) 28px var(--gap); border-left: 1px solid var(--line); }
 
-  .who { display: flex; flex-direction: column; }
-  nav { display: flex; gap: 22px; height: 64px; align-items: center; font-size: 0.9375rem; font-weight: 500; }
+  nav { display: flex; flex: none; gap: 22px; height: 64px; align-items: center; font-size: 0.9375rem; font-weight: 500; }
   nav a { text-decoration: none; padding: 8px 0; }
   nav a:hover { text-decoration: underline; }
-  .who h1 { margin: 10px 0 0 -0.035em; }
-  .who h1 span { display: block; }
-  .who .what { margin-top: 24px; font-size: 1.3125rem; line-height: 1.3; }
-  .contact { margin-top: auto; font-size: 1.3125rem; line-height: 1.45; }
+
+  /* The big name, which turns into the project's name */
+  .face { padding-top: 10px; }
+  .face[hidden] { display: none; }
+  .title { font-size: var(--big); line-height: 0.92; font-weight: 500; letter-spacing: -0.04em; margin-left: -0.035em; }
+  h1 span { display: block; }
+  .face .title { animation: rise .45s var(--ease); }
+  .face .info { animation: rise .45s .05s var(--ease) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  .what, .contact { font-size: 1.3125rem; line-height: 1.4; }
+  .info { margin-top: 22px; }
+  .facts { color: var(--muted); line-height: 1.5; }
+  .text { margin-top: 16px; font-size: 1.125rem; line-height: 1.45; max-width: 34rem; }
+  .live { display: inline-block; margin-top: 14px; font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--ink); background: none; font-weight: 500; line-height: 1.2; cursor: pointer; }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn .icon { width: 18px; height: 18px; }
+  .live[hidden], .peek .live, .peek .actions { display: none; }
+
+  .contact { margin-top: auto; padding-top: 24px; }
   .contact a { text-decoration-color: transparent; transition: text-decoration-color .2s; }
   .contact a:hover { text-decoration-color: currentColor; }
 
-  .works { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px calc(var(--gap) * 2); align-content: start; padding-top: 24px; }
+  /* ---------- The work ---------- */
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--gap); }
   .works .status { grid-column: 1 / -1; }
-
-  .work { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .work { display: block; align-self: start; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
   .shot { position: relative; display: block; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; background: var(--card, #ECECEC); }
-  .open .shot { aspect-ratio: 7 / 5; max-height: calc((100svh - 196px) / 2); }
-  .shot img { position: absolute; transition: transform .8s var(--ease); }
+  .works .shot { max-height: calc((100svh - 200px) / 2); } /* two rows, plus a peek at the third */
+  .shot img { position: absolute; }
   .shot.wide img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-  .work:hover .wide img { transform: scale(1.02); }
   .shot.tall img { top: 12%; width: 25%; left: calc(50% + (var(--i) - (var(--n) - 1) / 2) * 29% - 12.5%); border-radius: 5% / 2.4%; }
-  .work:hover .tall img { transform: translateY(-3%); }
-  .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 1.125rem; line-height: 1.25; font-weight: 500; }
+  .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 1.0625rem; line-height: 1.3; font-weight: 500; }
   .cap .year { font-weight: 400; }
-  .work .kind { display: block; margin-top: 2px; font-size: 0.9375rem; color: var(--muted); }
-  .work:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-  /* ---------- Sections below ---------- */
-  .block { margin: clamp(72px, 8vw, 120px) var(--pad) 0; padding-top: 14px; border-top: 1px solid var(--ink); }
-  .block h2 { margin-left: -0.035em; }
-  .more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gap); margin-top: clamp(32px, 4vw, 56px); }
-  .more:empty { display: none; }
-
-  /* Project index with the write-ups */
-  .list { list-style: none; margin-top: clamp(32px, 4vw, 56px); }
-  .list li {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 6px var(--gap);
-    padding: 14px 0 34px;
-    border-top: 1px solid var(--line);
-  }
-  .list .year { grid-column: span 2; font-size: 1.125rem; }
-  .list h3 { grid-column: span 5; font-size: clamp(1.625rem, 2.9vw, 2.625rem); line-height: 1.02; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
-  .list h3 button { padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; line-height: inherit; cursor: pointer; }
-  .list h3 button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .list .facts { grid-column: span 2; font-size: 0.9375rem; color: var(--muted); }
-  .list .text { grid-column: span 3; }
-  .list .text a { display: inline-block; margin-top: 10px; font-weight: 500; }
-
-  .gallery { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
+  .graphic { margin-top: clamp(64px, 7vw, 104px); scroll-margin-top: 24px; }
+  .graphic h2 { margin-bottom: clamp(18px, 2vw, 28px); font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
   .col { display: grid; gap: var(--gap); }
-  .col button { width: 100%; padding: 0; border: 0; background: none; overflow: hidden; cursor: pointer; }
-  .col img { display: block; width: 100%; height: auto; transition: transform .8s var(--ease); }
-  .col button:hover img { transform: scale(1.02); }
+  .col button { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .col img { display: block; width: 100%; height: auto; }
 
-  .status button { margin-top: 14px; padding: 9px 14px; border: 1px solid var(--ink); background: none; font-weight: 500; cursor: pointer; }
-  .status button:hover { background: var(--ink); color: var(--paper); }
+  /* Previewing one project: the rest step back but stay where they are */
+  .work, .graphic { transition: opacity .35s var(--ease); }
+  .side.previewing .work:not(.on), .side.previewing .graphic { opacity: .1; }
 
-  footer.block { padding-bottom: 28px; }
-  footer p { font-size: 1.3125rem; margin-top: 6px; }
-  footer .mail { display: inline-block; margin: 18px 0 clamp(56px, 7vw, 104px) -0.04em; font-size: clamp(1.75rem, 6.6vw, 6rem); line-height: 1; font-weight: 500; letter-spacing: -0.04em; text-decoration: none; }
-  footer .mail:hover { color: #C2410C; }
-  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+  /* ---------- One project, opened ---------- */
+  .project { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; animation: rise .5s var(--ease); }
+  .project[hidden], .browse[hidden] { display: none; }
+  .project figure { margin: 0; grid-column: 1 / -1; }
+  .project figure.tall { grid-column: span 1; }
+  .project figure button { display: block; width: 100%; padding: 0; border: 0; background: var(--card, #ECECEC); cursor: zoom-in; }
+  .project .tall button { padding: 9% 14%; }
+  .project img { display: block; width: 100%; height: auto; }
+  .project .tall img { border-radius: 5% / 2.4%; }
+  .project figcaption { margin: 10px 0 12px; max-width: 60ch; }
+  .project .next { grid-column: 1 / -1; justify-self: start; margin-top: 24px; }
+
+  .status button { margin-top: 14px; }
+  footer { display: none; }
 
   /* ---------- Viewer ---------- */
   dialog.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
@@ -139,38 +133,36 @@
   .v-nav[hidden] { display: none; }
 
   @media (max-width: 1000px) {
-    .open { display: block; min-height: 0; padding-bottom: 0; }
-    .open::before, .open::after { display: none; }
-    .open .shot { max-height: none; }
-    .who h1 { font-size: min(13.2vw, 6rem); white-space: nowrap; }
-    .who h1 span { display: inline; }
-    .contact { margin-top: 4px; }
-    .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .list .year { grid-column: 1 / -1; }
-    .list h3 { grid-column: 1 / -1; }
-    .list .facts { grid-column: span 4; }
-    .list .text { grid-column: span 8; }
+    .page { display: block; }
+    .who { position: static; height: auto; padding: 0 var(--pad); }
+    .side { min-height: 0; border-left: 0; padding: 24px var(--pad) 0; }
+    h1 span { display: inline; }
+    h1.title { font-size: min(13.2vw, 6rem); white-space: nowrap; }
+    .info { margin-top: 12px; }
+    .what, .contact { font-size: 1.0625rem; }
+    .contact { margin-top: 2px; padding-top: 0; }
+    .contact a { display: inline-block; padding: 3px 0; }
+    .opened .contact { display: none; }
+    .actions { margin-top: 18px; }
+    .works .shot { max-height: none; }
+    footer { display: block; margin: 72px var(--pad) 28px; padding-top: 16px; border-top: 1px solid var(--ink); }
+    footer a { display: inline-block; padding: 4px 0; }
+    footer .mail { font-size: clamp(1.625rem, 7.4vw, 4rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; margin: 6px 0; }
   }
   @media (max-width: 760px) {
     :root { --pad: 16px; --gap: 14px; }
     nav { height: 52px; justify-content: space-between; }
-    .who h1 { margin-top: 8px; }
-    .who .what { margin-top: 12px; font-size: 1.0625rem; }
-    .contact { margin-top: 2px; font-size: 1.0625rem; }
-    .contact a { display: inline-block; padding: 3px 0; }
-    .works { gap: 20px var(--gap); padding-top: 22px; }
-    .shot, .open .shot { aspect-ratio: 4 / 3; }
+    .face { padding-top: 6px; }
+    .works { gap: 20px var(--gap); }
+    .shot { aspect-ratio: 4 / 3; }
     .cap { margin-top: 8px; font-size: 1rem; }
     .cap .year { display: none; }
-    .work .kind { font-size: 0.875rem; }
-    .list .facts, .list .text { grid-column: 1 / -1; }
     .v-stage { padding: 0 8px; }
     .v-prev, .v-next { top: auto; bottom: -60px; transform: none; }
     .v-prev { left: auto; right: calc(var(--pad) + 52px); }
     .v-bottom { padding-right: 126px; min-height: 76px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     * { transition: none !important; animation: none !important; }
   }
 </style>
@@ -184,43 +176,51 @@
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
 </svg>
 
-<header class="open">
-  <div class="who">
+<div class="page" id="page">
+  <header class="who">
     <nav aria-label="Main">
       <a href="../">Home</a>
       <a href="#ui-ux">UI/UX</a>
       <a href="#graphic">Graphic</a>
       <a href="../photography/">Photography</a>
     </nav>
-    <h1><span>Edward</span> <span>Rebutoc</span></h1>
-    <p class="what">UI/UX and graphic design</p>
+    <div class="face" id="me">
+      <h1 class="title"><span>Edward</span> <span>Rebutoc</span></h1>
+      <p class="info what">UI/UX and graphic design</p>
+    </div>
+    <div class="face" id="about" hidden>
+      <h2 class="title" id="a-title" tabindex="-1"></h2>
+      <div class="info">
+        <p class="facts" id="a-facts"></p>
+        <p class="text" id="a-text"></p>
+        <a class="live" id="a-link" target="_blank" rel="noopener">View live project</a>
+        <div class="actions">
+          <button class="btn" type="button" id="back"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All work</button>
+        </div>
+      </div>
+    </div>
     <div class="contact">
       <a href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a><br>
       <a href="tel:+639053221078">+63 (905) 322-1078</a>
     </div>
-  </div>
-  <div class="works" id="works"></div>
-</header>
+  </header>
 
-<main>
-  <section class="block" id="ui-ux">
-    <h2>UI/UX projects</h2>
-    <div class="more" id="more"></div>
-    <ul class="list" id="list"></ul>
-  </section>
-  <section class="block" id="graphic">
-    <h2>Graphic design</h2>
-    <div class="gallery" id="gallery"></div>
-  </section>
-</main>
+  <main class="side" id="side">
+    <div class="browse" id="browse">
+      <section class="works" id="ui-ux" aria-label="UI/UX projects"></section>
+      <section class="graphic" id="graphic">
+        <h2 class="title">Graphic design</h2>
+        <div class="gallery" id="gallery"></div>
+      </section>
+    </div>
+    <div class="project" id="project" hidden></div>
+  </main>
+</div>
 
-<footer class="block">
+<footer>
   <p>Like what you see? I'm happy to talk about a project.</p>
-  <a class="mail" href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a>
-  <div class="foot-row">
-    <a href="tel:+639053221078">+63 (905) 322-1078</a>
-    <a href="../photography/">I also shoot photos. See my photography</a>
-  </div>
+  <a class="mail" href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a><br>
+  <a href="tel:+639053221078">+63 (905) 322-1078</a>
 </footer>
 
 <dialog class="viewer" id="viewer" aria-label="Full-size view">
@@ -248,7 +248,8 @@
  *   your images   jpg, png, webp, gif or svg, in file-name order; the first one is the preview
  *                 (or name one "cover" to choose the preview yourself)
  *   1-home.txt    optional one-line note for the image with the same name
- * The first four projects fill the opening screen. Later ones follow under them.
+ * The first four projects fill the opening screen, so number your best ones first.
+ * Hovering a project shows its details on the left; clicking opens all its images.
  * Graphic design: drop images straight into design/graphic/. No write-ups needed.
  * Push to GitHub and the page picks them up.
  */
@@ -310,6 +311,7 @@ async function load() {
     const about = p.about ? parseAbout(await fetchText(p.about)) : { fields: {}, writeup: '' };
     const caps = await Promise.all(p.images.map(i => p.texts.has(baseName(i)) ? fetchText(i.replace(/\.[^.]+$/, '.txt')) : ''));
     return {
+      id: p.slug.replace(/^\d+[-_ ]*/, ''),
       title: about.fields.title || prettify(p.slug),
       type: about.fields.type || '', year: about.fields.year || '', role: about.fields.role || '',
       link: about.fields.link || '', color: about.fields.color || '', writeup: about.writeup,
@@ -326,11 +328,59 @@ function el(tag, attrs = {}, kids = []) {
   return n;
 }
 const status = (text, kid) => el('div', { class: 'status' }, [el('p', { text }), kid]);
-const OPENING = 4;
+const HOME_TITLE = document.title;
+const side = $('side'), about = $('about'), me = $('me');
+let opened = null, savedScroll = 0, cameFromHere = false, settle = 0;
+
+function cardColour(node, p) { if (p.color && CSS.supports('color', p.color)) node.style.setProperty('--card', p.color); }
+
+/* The left side: Edward, or a project */
+function fitTitle(t) {
+  t.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(t).fontSize);
+  while (size > 34 && (t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > size * 0.92 * 3 + 4)) t.style.fontSize = (size -= 3) + 'px';
+}
+function showFace(p, peek) {
+  me.hidden = !!p;
+  about.hidden = !p;
+  if (!p) return;
+  about.classList.toggle('peek', peek);
+  if (about.dataset.id !== p.id) {
+    about.dataset.id = p.id;
+    about.getAnimations({ subtree: true }).forEach(a => a.effect.target.closest('#about') && a.animationName === 'rise' && (a.currentTime = 0));
+    $('a-title').textContent = p.title;
+    $('a-facts').innerHTML = '';
+    $('a-facts').append(...[[p.type, p.year].filter(Boolean).join(', '), p.role].filter(Boolean).flatMap((l, i) => i ? [el('br'), l] : [l]));
+    $('a-text').textContent = p.writeup;
+    $('a-link').hidden = !p.link;
+    p.link ? $('a-link').href = p.link : $('a-link').removeAttribute('href');
+  }
+  fitTitle($('a-title'));
+}
+
+/* Hover or keyboard focus previews a project; nothing moves on the right */
+const wide = matchMedia('(min-width: 1001px)');
+function preview(p, card) {
+  if (opened || !wide.matches) return;
+  clearTimeout(settle);
+  side.querySelectorAll('.work.on').forEach(n => n.classList.remove('on'));
+  card.classList.add('on');
+  side.classList.add('previewing');
+  showFace(p, true);
+}
+function endPreview(now) {
+  clearTimeout(settle);
+  // A short wait, so crossing the gap between two works doesn't flash the name
+  settle = setTimeout(() => {
+    side.classList.remove('previewing');
+    side.querySelectorAll('.work.on').forEach(n => n.classList.remove('on'));
+    if (!opened) showFace(null);
+  }, now === true ? 0 : 160);
+}
 
 function workCard(p) {
   const shot = el('span', { class: 'shot wide' });
-  if (p.color && CSS.supports('color', p.color)) shot.style.setProperty('--card', p.color);
+  cardColour(shot, p);
   const cover = el('img', { alt: '', decoding: 'async' });
   // Phone screens stand side by side on a card; wide screens fill it.
   cover.addEventListener('load', () => {
@@ -343,56 +393,94 @@ function workCard(p) {
   }, { once: true });
   cover.src = p.images[0].src;
   shot.appendChild(cover);
-  const b = el('button', { class: 'work', type: 'button' }, [
+  const b = el('button', { class: 'work', type: 'button', 'data-id': p.id }, [
     shot,
-    el('span', { class: 'cap' }, [el('span', { class: 'name', text: p.title }), p.year ? el('span', { class: 'year', text: p.year }) : null]),
-    p.type ? el('span', { class: 'kind', text: p.type }) : null
+    el('span', { class: 'cap' }, [el('span', { text: p.title }), p.year ? el('span', { class: 'year', text: p.year }) : null])
   ]);
-  b.addEventListener('click', () => openViewer(p.title, p.images, 0, b));
+  b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && preview(p, b));
+  b.addEventListener('pointerleave', endPreview);
+  b.addEventListener('focus', () => b.matches(':focus-visible') && preview(p, b));
+  b.addEventListener('blur', endPreview);
+  b.addEventListener('click', () => { cameFromHere = true; savedScroll = scrollY; location.hash = '/' + p.id; });
   return b;
 }
 
-function renderProjects() {
-  if (!projects.length) {
-    $('works').replaceChildren(status('No UI/UX projects yet. Add a folder to design/ui-ux/ and push it to GitHub.'));
-    $('ui-ux').hidden = true;
-    return;
-  }
-  $('works').replaceChildren(...projects.slice(0, OPENING).map(workCard));
-  $('more').replaceChildren(...projects.slice(OPENING).map(workCard));
-  $('list').replaceChildren(...projects.map(p => {
-    const open = el('button', { type: 'button', text: p.title });
-    open.addEventListener('click', () => openViewer(p.title, p.images, 0, open));
-    return el('li', {}, [
-      el('span', { class: 'year', text: p.year }),
-      el('h3', {}, open),
-      el('p', { class: 'facts', text: p.role || p.type }),
-      el('div', { class: 'text' }, [
-        p.writeup ? el('p', { text: p.writeup }) : null,
-        p.link ? el('a', { href: p.link, target: '_blank', rel: 'noopener', text: 'View live project' }) : null
-      ])
-    ]);
+/* Opening a project: its images take over the right side. Each has its own link, and Back works. */
+function openProject(p) {
+  endPreview(true);
+  opened = p;
+  document.body.classList.add('opened');
+  document.title = `${p.title} · Edward Rebutoc`;
+  showFace(p, false);
+  const box = $('project');
+  cardColour(box, p);
+  if (!p.color) box.style.removeProperty('--card');
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  box.replaceChildren(...p.images.map((im, i) => {
+    const img = el('img', { alt: im.caption || `${p.title}: ${im.name}`, decoding: 'async' });
+    const b = el('button', { type: 'button', 'aria-label': `View ${im.name} full size` }, img);
+    const fig = el('figure', {}, [b, im.caption ? el('figcaption', { text: im.caption }) : null]);
+    img.addEventListener('load', () => fig.classList.toggle('tall', img.naturalHeight > img.naturalWidth));
+    img.src = im.src;
+    b.addEventListener('click', () => openViewer(p.title, p.images, i, b));
+    return fig;
   }));
+  if (next !== p) {
+    const n = el('button', { class: 'btn next', type: 'button', text: `Next: ${next.title}` });
+    n.addEventListener('click', () => location.replace('#/' + next.id));
+    box.appendChild(n);
+  }
+  $('browse').hidden = true;
+  box.hidden = true; void box.offsetWidth; box.hidden = false;
+  scrollTo(0, 0);
+  $('a-title').focus({ preventScroll: true });
 }
+function closeProject() {
+  const p = opened;
+  opened = null;
+  document.body.classList.remove('opened');
+  document.title = HOME_TITLE;
+  $('project').hidden = true;
+  $('project').replaceChildren();
+  $('browse').hidden = false;
+  showFace(null);
+  scrollTo(0, savedScroll);
+  const card = side.querySelector(`.work[data-id="${CSS.escape(p.id)}"]`);
+  if (card) card.focus({ preventScroll: true, focusVisible: false });
+}
+function goBack() { cameFromHere ? history.back() : (location.hash = ''); }
+function route() {
+  const m = decodeURIComponent(location.hash).match(/^#\/(.+)/);
+  const p = m && projects.find(x => x.id === m[1]);
+  if (p) { if (p !== opened) openProject(p); return; }
+  if (opened) closeProject();
+  cameFromHere = false;
+  if (location.hash === '#ui-ux') scrollTo(0, 0);
+  else if (location.hash === '#graphic') $('graphic').scrollIntoView();
+}
+history.scrollRestoration = 'manual';
+addEventListener('hashchange', route);
+$('back').addEventListener('click', goBack);
+addEventListener('keydown', e => { if (e.key === 'Escape' && opened && !viewer.open) goBack(); });
+addEventListener('resize', () => { if (!about.hidden) fitTitle($('a-title')); });
 
-const narrow = matchMedia('(max-width: 760px)');
+function renderProjects() {
+  $('ui-ux').replaceChildren(...(projects.length ? projects.map(workCard) : [status('No UI/UX projects yet. Add a folder to design/ui-ux/ and push it to GitHub.')]));
+}
 function renderGallery() {
   const g = $('gallery');
   if (!graphics.length) {
     g.replaceChildren(status('No graphic work yet. Drop images into design/graphic/ and push them to GitHub.'));
     return;
   }
-  const n = narrow.matches ? 2 : 4;
-  g.style.setProperty('--cols', n);
-  const cols = Array.from({ length: n }, () => el('div', { class: 'col' }));
+  const cols = [0, 1].map(() => el('div', { class: 'col' }));
   graphics.forEach((img, i) => {
     const b = el('button', { type: 'button', 'aria-label': `View ${img.name}` }, el('img', { src: img.src, alt: img.name, loading: 'lazy', decoding: 'async' }));
     b.addEventListener('click', () => openViewer('Graphic design', graphics, i, b));
-    cols[i % n].appendChild(b);
+    cols[i % 2].appendChild(b);
   });
   g.replaceChildren(...cols);
 }
-narrow.addEventListener('change', () => graphics.length && renderGallery());
 
 /* ---------- Viewer ---------- */
 const viewer = $('viewer');
@@ -418,16 +506,18 @@ viewer.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); i
 
 /* ---------- Start ---------- */
 async function start() {
-  $('works').replaceChildren(status('Loading projects…'));
+  $('ui-ux').replaceChildren(status('Loading projects…'));
   try {
     await load();
     renderProjects();
     renderGallery();
+    await document.fonts.ready;
+    route();
   } catch (err) {
     console.error(err);
-    const retry = el('button', { type: 'button', text: 'Try again' });
+    const retry = el('button', { class: 'btn', type: 'button', text: 'Try again' });
     retry.addEventListener('click', start);
-    $('works').replaceChildren(status("Couldn't load the work from GitHub. It limits how often a page can ask, so wait a minute and try again.", retry));
+    $('ui-ux').replaceChildren(status("Couldn't load the work from GitHub. It limits how often a page can ask, so wait a minute and try again.", retry));
   }
 }
 start();
