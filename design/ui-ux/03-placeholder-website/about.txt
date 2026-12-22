@@ -1,6 +1,5 @@
 title: Placeholder: Restaurant website
-type: UI/UX · Website
+type: Website
 year: 2025
-role: Web design
 
 Placeholder project, not real work. Replace with a real site: what it is, who it's for, and what you designed.

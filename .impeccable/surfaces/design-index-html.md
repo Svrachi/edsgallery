@@ -19,10 +19,12 @@ THESIS: A plain, confident index of work built on the structure of a24films.com/
 
 OWN-WORLD: #FDFDFD, ink #111111, hairlines #E6E6E6, Host Grotesk 500 for all display (user asked for a Google font close to the A24 one, not Geist or Inter), Spline Sans Mono for years only. Square corners, no shadows. Orange #FF5A1F only on the landing tile and text selection.
 
-STORY: Visitor sees who, contact and four UI/UX works with more peeking below. Hovering a work turns the big name into the project's name with its details, and the other works fade back in place. Clicking opens the project: its images fill the right side, the left keeps the details and a way back. Graphic design follows the UI/UX works in the same scroll.
+STORY: Visitor sees who, contact and four UI/UX works with more peeking below. Hovering a work turns the big name into the project's name, type, date and caption, while the work opens sideways into a filmstrip of its images; its row neighbour squeezes to a sliver that can still be hovered, other rows fade. Moving the cursor across pans the strip. Click views an image full size. Graphic design follows in the same scroll.
 
-FIRST VIEWPORT: Left third sticky: nav, name on two lines, one-line description, contact at the bottom. Right two thirds scroll: works two by two, two full rows and part of the third. Hover never moves or replaces anything on the right. Under 1000px: one column, no hover preview, tap opens the project.
+CONTENT MODEL: one project = one or more images + name + caption + type + date. No role, no per-image captions.
 
-FORM: seed: none (pinned) - "essentials + 3-4 sample works should be immediately visible, then they can scroll down further for more works", "use the a24 site as the basis"; "left side is sticky, right side is scrollable, 4 are immediately visible with more peeking out from below", "on hover, the other options disappear and my name changes to the project name"; UI/UX first with short write-ups, graphic as a plain gallery without them.
+FIRST VIEWPORT: Left third sticky: nav, name on two lines, one-line description, contact at the bottom. Right two thirds scroll: works two by two, two full rows and part of the third. The hovered image never moves from under the cursor. No project pages on desktop. Touch screens: a tap opens the project as its own page with the same details, then its images.
+
+FORM: seed: none (pinned) - "essentials + 3-4 sample works should be immediately visible, then they can scroll down further for more works", "use the a24 site as the basis"; "left side is sticky, right side is scrollable, 4 are immediately visible with more peeking out from below", "on hover, the other options disappear and my name changes to the project name", "i don't want each project to have it's own page" (desktop), "mobile: its own page", "each image will NOT have a caption"; UI/UX first with short write-ups, graphic as a plain gallery without them.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

@@ -66,28 +66,38 @@
   .info { margin-top: 22px; }
   .facts { color: var(--muted); line-height: 1.5; }
   .text { margin-top: 16px; font-size: 1.125rem; line-height: 1.45; max-width: 34rem; }
-  .live { display: inline-block; margin-top: 14px; font-weight: 500; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--ink); background: none; font-weight: 500; line-height: 1.2; cursor: pointer; }
   .btn:hover { background: var(--ink); color: var(--paper); }
   .btn .icon { width: 18px; height: 18px; }
-  .live[hidden], .peek .live, .peek .actions { display: none; }
+  .peek .actions { display: none; }
 
   .contact { margin-top: auto; padding-top: 24px; }
   .contact a { text-decoration-color: transparent; transition: text-decoration-color .2s; }
   .contact a:hover { text-decoration-color: currentColor; }
 
   /* ---------- The work ---------- */
-  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--gap); }
-  .works .status { grid-column: 1 / -1; }
-  .work { display: block; align-self: start; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
-  .shot { position: relative; display: block; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; background: var(--card, #ECECEC); }
-  .works .shot { max-height: calc((100svh - 200px) / 2); } /* two rows, plus a peek at the third */
-  .shot img { position: absolute; }
-  .shot.wide img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-  .shot.tall img { top: 12%; width: 25%; left: calc(50% + (var(--i) - (var(--n) - 1) / 2) * 29% - 12.5%); border-radius: 5% / 2.4%; }
-  .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 1.0625rem; line-height: 1.3; font-weight: 500; }
+  .works { container-type: inline-size; display: grid; gap: 28px; --sliver: 72px; }
+  .row { display: flex; align-items: flex-start; gap: var(--gap); --w: calc((100cqw - var(--gap)) / 2); --h: min(var(--w) * .625, (100svh - 200px) / 2); } /* two rows, plus a peek at the third */
+  .work { flex: none; width: var(--w); padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; transition: width .6s var(--ease), opacity .35s var(--ease); }
+  .shot { display: flex; height: var(--h); overflow: hidden; background: var(--card, #ECECEC); }
+  .strip { display: flex; flex: none; gap: 8px; height: 100%; background: var(--paper); transition: transform .5s var(--ease); }
+  .frame { position: relative; flex: none; width: var(--w); height: 100%; overflow: hidden; background: var(--card, #ECECEC); }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+  /* A hairline, so white screenshots don't melt into the page */
+  .frame::after, .project figure button::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(17 17 17 / .12); pointer-events: none; }
+  .frame.tall { width: calc(var(--h) * .72); }
+  .frame.tall img { inset: 7% 0; height: 86%; object-fit: contain; object-position: 50% 50%; }
+  .frame.set img { inset: 12% auto auto calc(50% + (var(--i) - (var(--n) - 1) / 2) * 29% - 12.5%); width: 25%; height: auto; border-radius: 5% / 2.4%; }
+  /* The right-hand work opens leftwards, so its first image stays under the cursor */
+  .work:nth-child(2) .shot { justify-content: flex-end; }
+  .work:nth-child(2) .strip { flex-direction: row-reverse; }
+  .row.open .work { width: var(--sliver); }
+  .row.open .work.on { width: calc(100cqw - var(--gap) - var(--sliver)); }
+  .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 1.0625rem; line-height: 1.3; font-weight: 500; transition: opacity .2s; }
   .cap .year { font-weight: 400; }
+  .row.open .cap { white-space: nowrap; overflow: hidden; }
+  .row.open .work:not(.on) .cap { opacity: 0; }
 
   .graphic { margin-top: clamp(64px, 7vw, 104px); scroll-margin-top: 24px; }
   .graphic h2 { margin-bottom: clamp(18px, 2vw, 28px); font-size: clamp(2rem, 3.6vw, 3.25rem); }
@@ -96,20 +106,20 @@
   .col button { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
   .col img { display: block; width: 100%; height: auto; }
 
-  /* Previewing one project: the rest step back but stay where they are */
-  .work, .graphic { transition: opacity .35s var(--ease); }
-  .side.previewing .work:not(.on), .side.previewing .graphic { opacity: .1; }
+  /* Previewing one project: the other rows step back but stay where they are */
+  .graphic { transition: opacity .35s var(--ease); }
+  .side.previewing .work:not(.on), .side.previewing .graphic { opacity: .16; }
+  .side.previewing .row.open .work:not(.on) { opacity: .6; }
 
-  /* ---------- One project, opened ---------- */
+  /* ---------- One project, opened (touch screens only) ---------- */
   .project { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; animation: rise .5s var(--ease); }
   .project[hidden], .browse[hidden] { display: none; }
   .project figure { margin: 0; grid-column: 1 / -1; }
   .project figure.tall { grid-column: span 1; }
-  .project figure button { display: block; width: 100%; padding: 0; border: 0; background: var(--card, #ECECEC); cursor: zoom-in; }
+  .project figure button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--card, #ECECEC); cursor: zoom-in; }
   .project .tall button { padding: 9% 14%; }
   .project img { display: block; width: 100%; height: auto; }
   .project .tall img { border-radius: 5% / 2.4%; }
-  .project figcaption { margin: 10px 0 12px; max-width: 60ch; }
   .project .next { grid-column: 1 / -1; justify-self: start; margin-top: 24px; }
 
   .status button { margin-top: 14px; }
@@ -144,7 +154,7 @@
     .contact a { display: inline-block; padding: 3px 0; }
     .opened .contact { display: none; }
     .actions { margin-top: 18px; }
-    .works .shot { max-height: none; }
+    .row { --h: calc(var(--w) * .625); }
     footer { display: block; margin: 72px var(--pad) 28px; padding-top: 16px; border-top: 1px solid var(--ink); }
     footer a { display: inline-block; padding: 4px 0; }
     footer .mail { font-size: clamp(1.625rem, 7.4vw, 4rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; margin: 6px 0; }
@@ -153,8 +163,8 @@
     :root { --pad: 16px; --gap: 14px; }
     nav { height: 52px; justify-content: space-between; }
     .face { padding-top: 6px; }
-    .works { gap: 20px var(--gap); }
-    .shot { aspect-ratio: 4 / 3; }
+    .works { gap: 20px; }
+    .row { --h: calc(var(--w) * .75); }
     .cap { margin-top: 8px; font-size: 1rem; }
     .cap .year { display: none; }
     .v-stage { padding: 0 8px; }
@@ -193,7 +203,6 @@
       <div class="info">
         <p class="facts" id="a-facts"></p>
         <p class="text" id="a-text"></p>
-        <a class="live" id="a-link" target="_blank" rel="noopener">View live project</a>
         <div class="actions">
           <button class="btn" type="button" id="back"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All work</button>
         </div>
@@ -243,14 +252,14 @@
 /*
  * HOW TO ADD WORK
  * UI/UX project: make a folder in design/ui-ux/ (number it to set the order, e.g. 05-my-app) with
- *   about.txt     title, type, year, role lines (optional: link, and color for the card behind phone screens),
- *                 a blank line, then a short write-up
+ *   about.txt     title, type and year lines (optional: color, for the card behind phone screens),
+ *                 a blank line, then a short caption
  *   your images   jpg, png, webp, gif or svg, in file-name order; the first one is the preview
  *                 (or name one "cover" to choose the preview yourself)
- *   1-home.txt    optional one-line note for the image with the same name
  * The first four projects fill the opening screen, so number your best ones first.
- * Hovering a project shows its details on the left; clicking opens all its images.
- * Graphic design: drop images straight into design/graphic/. No write-ups needed.
+ * Hovering a project slides out its images and shows its details on the left; clicking views them full size.
+ * On touch screens a tap opens the project as a page of its own.
+ * Graphic design: drop images straight into design/graphic/. No captions needed.
  * Push to GitHub and the page picks them up.
  */
 const REPO = { user: 'Svrachi', name: 'edsgallery', branch: 'main' };
@@ -294,11 +303,10 @@ async function load() {
     if (parts[1] === 'graphic' && IMG_RE.test(item.path)) { g.push(item.path); return; }
     if (parts[1] !== 'ui-ux' || parts.length !== 4) return;
     const f = parts[2];
-    if (!folders.has(f)) folders.set(f, { slug: f, images: [], texts: new Set(), about: null });
+    if (!folders.has(f)) folders.set(f, { slug: f, images: [], about: null });
     const p = folders.get(f), file = parts[3];
     if (IMG_RE.test(file)) p.images.push(item.path);
     else if (file.toLowerCase() === 'about.txt') p.about = item.path;
-    else if (/\.txt$/i.test(file)) p.texts.add(baseName(item.path));
   });
 
   graphics = g.sort(sortNum).map(src => ({ src: ROOT + src, name: prettify(baseName(src)), caption: '' }));
@@ -309,13 +317,12 @@ async function load() {
     const cover = p.images.find(i => /^cover$/i.test(baseName(i)));
     if (cover) p.images = [cover, ...p.images.filter(i => i !== cover)];
     const about = p.about ? parseAbout(await fetchText(p.about)) : { fields: {}, writeup: '' };
-    const caps = await Promise.all(p.images.map(i => p.texts.has(baseName(i)) ? fetchText(i.replace(/\.[^.]+$/, '.txt')) : ''));
     return {
       id: p.slug.replace(/^\d+[-_ ]*/, ''),
       title: about.fields.title || prettify(p.slug),
-      type: about.fields.type || '', year: about.fields.year || '', role: about.fields.role || '',
-      link: about.fields.link || '', color: about.fields.color || '', writeup: about.writeup,
-      images: p.images.map((src, i) => ({ src: ROOT + src, name: prettify(baseName(src)) || baseName(src), caption: caps[i] }))
+      type: about.fields.type || '', year: about.fields.year || '',
+      color: about.fields.color || '', writeup: about.writeup,
+      images: p.images.map(src => ({ src: ROOT + src, name: prettify(baseName(src)) || baseName(src), caption: '' }))
     };
   }));
 }
@@ -349,22 +356,26 @@ function showFace(p, peek) {
     about.dataset.id = p.id;
     about.getAnimations({ subtree: true }).forEach(a => a.effect.target.closest('#about') && a.animationName === 'rise' && (a.currentTime = 0));
     $('a-title').textContent = p.title;
-    $('a-facts').innerHTML = '';
-    $('a-facts').append(...[[p.type, p.year].filter(Boolean).join(', '), p.role].filter(Boolean).flatMap((l, i) => i ? [el('br'), l] : [l]));
+    $('a-facts').textContent = [p.type, p.year].filter(Boolean).join(', ');
     $('a-text').textContent = p.writeup;
-    $('a-link').hidden = !p.link;
-    p.link ? $('a-link').href = p.link : $('a-link').removeAttribute('href');
   }
   fitTitle($('a-title'));
 }
 
-/* Hover or keyboard focus previews a project; nothing moves on the right */
-const wide = matchMedia('(min-width: 1001px)');
+/* Hover or keyboard focus previews a project: it opens into a strip of its images */
+const canHover = matchMedia('(min-width: 1001px) and (hover: hover)');
+function closeStrips() {
+  side.querySelectorAll('.row.open').forEach(n => n.classList.remove('open'));
+  side.querySelectorAll('.work.on').forEach(n => { n.classList.remove('on'); n.querySelector('.strip').style.transform = ''; });
+}
 function preview(p, card) {
-  if (opened || !wide.matches) return;
+  if (!canHover.matches) return;
   clearTimeout(settle);
-  side.querySelectorAll('.work.on').forEach(n => n.classList.remove('on'));
-  card.classList.add('on');
+  if (!card.classList.contains('on')) {
+    closeStrips();
+    card.classList.add('on');
+    if (card.querySelectorAll('.frame').length > 1) card.parentNode.classList.add('open');
+  }
   side.classList.add('previewing');
   showFace(p, true);
 }
@@ -373,39 +384,72 @@ function endPreview(now) {
   // A short wait, so crossing the gap between two works doesn't flash the name
   settle = setTimeout(() => {
     side.classList.remove('previewing');
-    side.querySelectorAll('.work.on').forEach(n => n.classList.remove('on'));
+    closeStrips();
     if (!opened) showFace(null);
   }, now === true ? 0 : 160);
 }
+/* Moving past the first image pulls the rest of the strip into view */
+function pan(e, card) {
+  if (!card.parentNode.classList.contains('open')) return;
+  const strip = card.querySelector('.strip'), box = card.getBoundingClientRect();
+  const row = card.parentNode, full = row.clientWidth - 72 - parseFloat(getComputedStyle(row).columnGap);
+  const extra = strip.offsetWidth - full;
+  if (extra <= 0) return;
+  const mirrored = card === row.children[1];
+  const first = strip.firstChild.offsetWidth * 0.85;
+  const x = mirrored ? box.right - e.clientX : e.clientX - box.left;
+  const t = Math.min(1, Math.max(0, (x - first) / (full - first - 40)));
+  strip.style.transform = `translateX(${(mirrored ? 1 : -1) * t * extra}px)`;
+}
 
 function workCard(p) {
-  const shot = el('span', { class: 'shot wide' });
+  const strip = el('span', { class: 'strip' });
+  const frame = (im, i) => {
+    const f = el('span', { class: 'frame', 'data-i': i });
+    const img = el('img', { alt: '', decoding: 'async' });
+    if (i) img.setAttribute('fetchpriority', 'low');
+    img.addEventListener('load', () => {
+      if (img.naturalWidth >= img.naturalHeight) return;
+      if (i) { f.classList.add('tall'); return; }
+      // Phone screens: the first few stand side by side, and only the rest join the strip
+      const set = p.images.slice(0, 3);
+      f.classList.add('set');
+      f.style.setProperty('--n', set.length);
+      img.style.setProperty('--i', 0);
+      set.slice(1).forEach((s, k) => {
+        f.appendChild(el('img', { src: s.src, alt: '', decoding: 'async', style: `--i:${k + 1}`, 'data-i': k + 1 }));
+        const twin = strip.querySelector(`.frame[data-i="${k + 1}"]`);
+        if (twin) twin.remove();
+      });
+    }, { once: true });
+    img.src = im.src;
+    f.appendChild(img);
+    return f;
+  };
+  strip.append(...p.images.map(frame));
+  const shot = el('span', { class: 'shot' }, strip);
   cardColour(shot, p);
-  const cover = el('img', { alt: '', decoding: 'async' });
-  // Phone screens stand side by side on a card; wide screens fill it.
-  cover.addEventListener('load', () => {
-    if (cover.naturalWidth >= cover.naturalHeight) return;
-    const set = p.images.slice(0, 3);
-    shot.classList.replace('wide', 'tall');
-    shot.style.setProperty('--n', set.length);
-    cover.style.setProperty('--i', 0);
-    set.slice(1).forEach((im, i) => shot.appendChild(el('img', { src: im.src, alt: '', decoding: 'async', style: `--i:${i + 1}` })));
-  }, { once: true });
-  cover.src = p.images[0].src;
-  shot.appendChild(cover);
   const b = el('button', { class: 'work', type: 'button', 'data-id': p.id }, [
     shot,
     el('span', { class: 'cap' }, [el('span', { text: p.title }), p.year ? el('span', { class: 'year', text: p.year }) : null])
   ]);
   b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && preview(p, b));
+  b.addEventListener('pointermove', e => e.pointerType === 'mouse' && pan(e, b));
   b.addEventListener('pointerleave', endPreview);
   b.addEventListener('focus', () => b.matches(':focus-visible') && preview(p, b));
   b.addEventListener('blur', endPreview);
-  b.addEventListener('click', () => { cameFromHere = true; savedScroll = scrollY; location.hash = '/' + p.id; });
+  b.addEventListener('click', e => {
+    if (canHover.matches) {
+      const hit = e.target.closest('[data-i]');
+      openViewer(p.title, p.images, hit ? +hit.dataset.i : 0, b);
+      return;
+    }
+    cameFromHere = true; savedScroll = scrollY; location.hash = '/' + p.id;
+  });
   return b;
 }
 
-/* Opening a project: its images take over the right side. Each has its own link, and Back works. */
+/* Touch screens: a project opens as its own page, and the browser's Back works. */
 function openProject(p) {
   endPreview(true);
   opened = p;
@@ -417,9 +461,9 @@ function openProject(p) {
   if (!p.color) box.style.removeProperty('--card');
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   box.replaceChildren(...p.images.map((im, i) => {
-    const img = el('img', { alt: im.caption || `${p.title}: ${im.name}`, decoding: 'async' });
+    const img = el('img', { alt: `${p.title}: ${im.name}`, decoding: 'async' });
     const b = el('button', { type: 'button', 'aria-label': `View ${im.name} full size` }, img);
-    const fig = el('figure', {}, [b, im.caption ? el('figcaption', { text: im.caption }) : null]);
+    const fig = el('figure', {}, b);
     img.addEventListener('load', () => fig.classList.toggle('tall', img.naturalHeight > img.naturalWidth));
     img.src = im.src;
     b.addEventListener('click', () => openViewer(p.title, p.images, i, b));
@@ -452,7 +496,7 @@ function goBack() { cameFromHere ? history.back() : (location.hash = ''); }
 function route() {
   const m = decodeURIComponent(location.hash).match(/^#\/(.+)/);
   const p = m && projects.find(x => x.id === m[1]);
-  if (p) { if (p !== opened) openProject(p); return; }
+  if (p && !canHover.matches) { if (p !== opened) openProject(p); return; }
   if (opened) closeProject();
   cameFromHere = false;
   if (location.hash === '#ui-ux') scrollTo(0, 0);
@@ -460,12 +504,15 @@ function route() {
 }
 history.scrollRestoration = 'manual';
 addEventListener('hashchange', route);
+canHover.addEventListener('change', route);
 $('back').addEventListener('click', goBack);
 addEventListener('keydown', e => { if (e.key === 'Escape' && opened && !viewer.open) goBack(); });
 addEventListener('resize', () => { if (!about.hidden) fitTitle($('a-title')); });
 
 function renderProjects() {
-  $('ui-ux').replaceChildren(...(projects.length ? projects.map(workCard) : [status('No UI/UX projects yet. Add a folder to design/ui-ux/ and push it to GitHub.')]));
+  const rows = [];
+  projects.forEach((p, i) => { if (i % 2 === 0) rows.push(el('div', { class: 'row' })); rows.at(-1).appendChild(workCard(p)); });
+  $('ui-ux').replaceChildren(...(rows.length ? rows : [status('No UI/UX projects yet. Add a folder to design/ui-ux/ and push it to GitHub.')]));
 }
 function renderGallery() {
   const g = $('gallery');

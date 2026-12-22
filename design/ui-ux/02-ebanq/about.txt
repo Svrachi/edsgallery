@@ -1,0 +1,5 @@
+title: EBANQ
+type: Banking software website
+year:
+
+White-label online banking software, with web and mobile apps that businesses run under their own brand.
