@@ -21,6 +21,7 @@
     --big: clamp(2.75rem, 6.6vw, 6rem);
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
+  @property --tint { syntax: '<color>'; inherits: true; initial-value: transparent; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -77,10 +78,10 @@
   .contact a:hover { text-decoration-color: currentColor; }
 
   /* ---------- The work ---------- */
-  .works { container-type: inline-size; display: grid; gap: 28px; --sliver: 72px; }
-  .row { display: flex; align-items: flex-start; gap: var(--gap); --w: calc((100cqw - var(--gap)) / 2); --h: min(var(--w) * .625, (100svh - 200px) / 2); } /* two rows, plus a peek at the third */
+  .works { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; --sliver: 72px; }
+  .row { container-type: inline-size; display: flex; align-items: flex-start; gap: var(--gap); --w: calc((100cqw - var(--gap)) / 2); --h: min(var(--w) * .625, (100svh - 200px) / 2); } /* two rows, plus a peek at the third */
   .work { flex: none; width: var(--w); padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; transition: width .6s var(--ease), opacity .35s var(--ease); }
-  .shot { display: flex; height: var(--h); overflow: hidden; background: var(--paper); }
+  .shot { display: flex; height: var(--h); overflow: hidden; }
   .frame { position: relative; flex: none; overflow: hidden; background: var(--card, #ECECEC); }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
   .frame.tall img, .frame img.tall { inset: 7% 0; height: 86%; object-fit: contain; object-position: 50% 50%; }
@@ -113,10 +114,28 @@
   .col button { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
   .col img { display: block; width: 100%; height: auto; }
 
-  /* Previewing one project: the other rows step back but stay where they are */
-  .graphic { transition: opacity .35s var(--ease); }
-  .side.previewing .work:not(.on), .side.previewing .graphic { opacity: .16; }
-  .side.previewing .row.open .work:not(.on) { opacity: .6; }
+  /* Previewing one project: a sheet of frosted glass slides over everything else, lit by the project's own colour.
+     The details and the project's row sit above it, so they stay sharp. */
+  .glass {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+    background:
+      radial-gradient(90% 100% at 0% 100%, color-mix(in srgb, var(--tint) 9%, transparent), transparent 75%),
+      radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--tint) 6%, transparent), transparent 75%),
+      rgb(253 253 253 / .56);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    backdrop-filter: blur(22px) saturate(1.5);
+    transition: opacity .4s var(--ease), --tint .5s linear;
+  }
+  .glass.show { opacity: 1; }
+  .who { z-index: 2; }
+  .row { position: relative; z-index: 0; transition: z-index 0s .4s; }
+  .row.lift { z-index: 2; transition: none; }
+  .side.previewing .row:not(.lift) { transition: none; }
+  .row.lift .work:not(.on) { opacity: .6; }
+  .row.lift:not(.open) .work:not(.on) { filter: blur(14px); opacity: .45; }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(253 253 253 / .9); }
+  }
 
   /* ---------- One project, opened (touch screens only) ---------- */
   .project { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; animation: rise .5s var(--ease); }
@@ -201,6 +220,8 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
 </svg>
+
+<div class="glass" id="glass" aria-hidden="true"></div>
 
 <div class="page" id="page">
   <header class="who">
@@ -378,10 +399,11 @@ function showFace(p, peek) {
   fitTitle($('a-title'));
 }
 
+const glass = document.getElementById('glass');
 /* Hover or keyboard focus previews a project: it opens to show all its images */
 const canHover = matchMedia('(min-width: 700px) and (hover: hover)');
 function closeWorks() {
-  side.querySelectorAll('.row.open').forEach(n => n.classList.remove('open'));
+  side.querySelectorAll('.row.lift').forEach(n => n.classList.remove('lift', 'open'));
   side.querySelectorAll('.work.on').forEach(n => { n.classList.remove('on'); n.showImage(0); });
 }
 function preview(p, card) {
@@ -390,9 +412,12 @@ function preview(p, card) {
   if (!card.classList.contains('on')) {
     closeWorks();
     card.classList.add('on');
+    card.parentNode.classList.add('lift');
     if (card.querySelector('.thumbs .frame')) card.parentNode.classList.add('open');
   }
   side.classList.add('previewing');
+  glass.style.setProperty('--tint', p.tint || 'transparent');
+  glass.classList.add('show');
   showFace(p, true);
 }
 function endPreview(now) {
@@ -400,10 +425,33 @@ function endPreview(now) {
   // A short wait, so crossing the gap between two works doesn't flash the name
   settle = setTimeout(() => {
     side.classList.remove('previewing');
+    glass.classList.remove('show');
     closeWorks();
     if (!opened) showFace(null);
   }, now === true ? 0 : 160);
 }
+/* The project's strongest colour, read from its first image. White, black and grey don't count.
+   A color line in about.txt wins. */
+function findTint(img, p) {
+  if (p.color && CSS.supports('color', p.color)) return p.color;
+  try {
+    const n = 48, c = document.createElement('canvas');
+    c.width = c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, n, n);
+    const d = g.getImageData(0, 0, n, n).data;
+    const bins = Array.from({ length: 24 }, () => 0);
+    for (let i = 0; i < d.length; i += 4) {
+      const [r, gr, b] = [d[i], d[i + 1], d[i + 2]], max = Math.max(r, gr, b), chroma = max - Math.min(r, gr, b);
+      if (chroma < 14) continue;
+      const h = max === r ? ((gr - b) / chroma + 6) % 6 : max === gr ? (b - r) / chroma + 2 : (r - gr) / chroma + 4;
+      bins[Math.floor(h * 4) % 24] += chroma;
+    }
+    const best = bins.indexOf(Math.max(...bins));
+    return bins[best] ? `hsl(${best * 15 + 7.5} 75% 55%)` : '';
+  } catch (e) { return ''; }
+}
+
 const MAX_THUMBS = 4;
 function workCard(p) {
   const main = el('span', { class: 'frame main', 'data-i': 0 });
@@ -429,6 +477,7 @@ function workCard(p) {
   fillThumbs(1);
   // Phone screens: the first few stand side by side, and only the rest become thumbnails
   cover.addEventListener('load', () => {
+    p.tint = findTint(cover, p);
     if (cover.naturalWidth >= cover.naturalHeight) return;
     const set = p.images.slice(0, 3);
     main.classList.add('set');
