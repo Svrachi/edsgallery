@@ -105,7 +105,8 @@
     background: url("assets/paper.webp") 0 0 / 320px;
     mix-blend-mode: multiply;
   }
-  .tile-art { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; }
+  .tile-art { flex: 1; min-height: 0; margin-bottom: 24px; background: #3BC1CA; }
+  .tile-art canvas { display: block; width: 100%; height: 100%; }
   .tile-design .tile-name { color: #D43A08; font-weight: 900; }
   .tile-design .tile-sub { color: #1C1815; }
   .tile-design .arrow { border-color: transparent; background: #1C1815; color: #F3E7DB; }
@@ -155,7 +156,7 @@
 
   <main>
     <a class="tile tile-design" href="design/">
-      <canvas class="tile-art" id="tile-art" aria-hidden="true"></canvas>
+      <div class="tile-art" aria-hidden="true"><canvas id="tile-art"></canvas></div>
       <div class="tile-bottom">
         <div>
           <p class="tile-name">Design</p>
@@ -191,7 +192,7 @@
     img.src = src;
     img.alt = alt + ', photographed by Edward';
 
-    fluted(document.getElementById('tile-art'), { center: [.5, .36], size: [.36, .25], flute: 30 });
+    fluted(document.getElementById('tile-art'), { center: [.48, .48], size: [.36, .34], flute: 30 });
   </script>
 </body>
 </html>

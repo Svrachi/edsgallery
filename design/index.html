@@ -61,18 +61,12 @@
     isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr;
     min-height: 100svh;
     overflow: hidden;
   }
-  .art {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(ellipse 34% 30% at 58% 52%, var(--deep), var(--cyan) 55%, var(--peach) 80%, transparent);
-    -webkit-mask-image: linear-gradient(#000 78%, transparent);
-    mask-image: linear-gradient(#000 78%, transparent);
-  }
+  /* The one artwork on the cover, framed by plain paper. No text goes over it. */
+  .art { height: clamp(180px, 30svh, 460px); background: var(--cyan); }
   .art canvas { display: block; width: 100%; height: 100%; }
 
   .strap {
@@ -95,16 +89,15 @@
     font-weight: 900;
     letter-spacing: -0.055em;
     white-space: nowrap;
-    color: #F2470C;
-    mix-blend-mode: multiply;
+    color: #E5400A;
   }
   .masthead span { margin-left: -0.05em; }
 
   .lines {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: repeat(2, clamp(200px, 29.5vw, 560px)) minmax(0, 1fr);
     align-items: start;
-    gap: 24px;
+    gap: clamp(12px, 1.4vw, 22px);
     padding: clamp(14px, 2vh, 28px) var(--pad) clamp(14px, 2.2vh, 36px);
   }
   .index { list-style: none; margin: -3px 0 0; padding: 0; max-width: 21rem; }
@@ -217,7 +210,8 @@
   @media (max-width: 760px) {
     .masthead { white-space: normal; font-size: 26.5vw; line-height: 0.82; padding-top: 6px; }
     .masthead span { display: block; }
-    .lines { grid-template-columns: 1fr auto; gap: 16px; padding-bottom: 150px; }
+    .lines { grid-template-columns: 1fr auto; gap: 18px 16px; }
+    .art { grid-column: 1 / -1; order: 3; height: 150px; }
     .index button { padding: 5px 0; font-size: 1rem; }
     .contact { font-size: 0.875rem; }
     .contact p { font-size: 1rem; }
@@ -243,7 +237,6 @@
 </svg>
 
 <header class="cover" id="top">
-  <div class="art" aria-hidden="true"><canvas id="art"></canvas></div>
   <div class="strap">
     <a href="../">Home</a>
     <nav aria-label="Sections">
@@ -255,6 +248,7 @@
   <h1 class="masthead"><span>Edward</span> <span>Rebutoc</span></h1>
   <div class="lines">
     <ul class="index" id="index" aria-label="UI/UX projects"></ul>
+    <div class="art" aria-hidden="true"><canvas id="art"></canvas></div>
     <div class="contact">
       <p>UI/UX and graphic design</p>
       <a href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a><br>
@@ -488,9 +482,7 @@ viewer.addEventListener('click', e => { if (e.target === viewer || e.target.clas
 viewer.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
 /* ---------- Start ---------- */
-fluted($('art'), () => innerWidth <= 760
-  ? { center: [.5, (row.offsetTop - 62) / $('art').clientHeight], size: [.5, .11], flute: 22 }
-  : { center: [.55, .46], size: [.3, .3], flute: Math.max(34, innerWidth / 30) });
+fluted($('art'), { center: [.5, .5], size: [.36, .36], flute: 24 });
 
 async function start() {
   row.replaceChildren(status('Loading projects…'));
