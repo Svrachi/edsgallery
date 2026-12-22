@@ -19,7 +19,7 @@ THESIS: A plain, confident index of work built on the structure of a24films.com/
 
 OWN-WORLD: #FDFDFD, ink #111111, hairlines #E6E6E6, Host Grotesk 500 for all display (user asked for a Google font close to the A24 one, not Geist or Inter), Spline Sans Mono for years only. Square corners, no shadows. Orange #FF5A1F only on the landing tile and text selection.
 
-STORY: Visitor sees who, contact and four UI/UX works with more peeking below. Hovering a work turns the big name into the project's name, type, date and caption, while the work opens sideways into a filmstrip of its images; its row neighbour squeezes to a sliver that can still be hovered, other rows fade. Moving the cursor across pans the strip. Click views an image full size. Graphic design follows in the same scroll.
+STORY: Visitor sees who, contact and four UI/UX works with more peeking below. Hovering a work turns the big name into the project's name, type, date and caption, while the work opens sideways to show all its other images as thumbnails at once (up to four, then +N); pointing at one shows it large in the main spot. No panning: a cursor-driven filmstrip was tried and dropped because the right-hand work ran backwards; its row neighbour squeezes to a sliver that can still be hovered, other rows fade.  Click views an image full size. Graphic design follows in the same scroll.
 
 CONTENT MODEL: one project = one or more images + name + caption + type + date. No role, no per-image captions.
 
