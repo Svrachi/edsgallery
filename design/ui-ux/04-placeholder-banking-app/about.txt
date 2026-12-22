@@ -1,6 +1,0 @@
-title: Placeholder: Banking app
-type: Mobile app
-year: 2024
-color: #1F4A40
-
-Placeholder project, not real work. Replace with a real one: the product in a sentence, and the part you designed.

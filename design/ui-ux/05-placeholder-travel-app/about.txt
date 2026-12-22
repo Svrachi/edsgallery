@@ -1,6 +1,0 @@
-title: Placeholder: Travel app
-type: Mobile app
-year: 2024
-color: #3D7DD8
-
-Placeholder project, not real work. Replace with a real one: what it is, who it's for, and the part you designed.

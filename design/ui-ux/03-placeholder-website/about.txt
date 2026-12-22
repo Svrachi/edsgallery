@@ -1,5 +1,0 @@
-title: Placeholder: Restaurant website
-type: Website
-year: 2025
-
-Placeholder project, not real work. Replace with a real site: what it is, who it's for, and what you designed.

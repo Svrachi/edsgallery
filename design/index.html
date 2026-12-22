@@ -49,7 +49,7 @@
     padding: 0 var(--gap) 28px var(--pad);
     overflow-y: auto;
   }
-  .side { position: relative; min-width: 0; min-height: 100svh; padding: 24px var(--pad) 28px var(--gap); border-left: 1px solid var(--line); }
+  .side { position: relative; overflow-x: clip; min-width: 0; min-height: 100svh; padding: 24px var(--pad) 28px var(--gap); border-left: 1px solid var(--line); }
 
   nav { display: flex; flex: none; gap: 22px; height: 64px; align-items: center; font-size: 0.9375rem; font-weight: 500; }
   nav a { text-decoration: none; padding: 8px 0; }
@@ -78,34 +78,44 @@
   .contact a:hover { text-decoration-color: currentColor; }
 
   /* ---------- The work ---------- */
-  .works { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; --sliver: 72px; }
+  .works { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .row { container-type: inline-size; display: flex; align-items: flex-start; gap: var(--gap); --w: calc((100cqw - var(--gap)) / 2); --h: min(var(--w) * .625, (100svh - 200px) / 2); } /* two rows, plus a peek at the third */
-  .work { flex: none; width: var(--w); padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; transition: width .6s var(--ease), opacity .35s var(--ease); }
-  .shot { display: flex; height: var(--h); overflow: hidden; }
+  .work { flex: none; width: var(--w); padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
+  .shot { position: relative; display: flex; width: var(--w); height: var(--h); overflow: hidden; background: var(--card, #ECECEC); transition: width .6s var(--ease), margin .6s var(--ease), transform .6s var(--ease); }
   .frame { position: relative; flex: none; overflow: hidden; background: var(--card, #ECECEC); }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
   .frame.tall img, .frame img.tall { inset: 7% 0; height: 86%; object-fit: contain; object-position: 50% 50%; }
   .frame.set img:not(.big) { inset: 12% auto auto calc(50% + (var(--i) - (var(--n) - 1) / 2) * 29% - 12.5%); width: 25%; height: auto; border-radius: 5% / 2.4%; }
   /* A hairline, so white screenshots don't melt into the page */
   .frame::after, .project figure button::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(17 17 17 / .12); pointer-events: none; }
-  .main { width: var(--w); height: 100%; }
+  .main { width: var(--w); height: 100%; transition: width .6s var(--ease); }
+  .on .frame::after { border-color: transparent; }
+  /* Images on a plain backdrop are never cropped: the backdrop just carries on around them */
+  .plain .frame:not(.set, .tall) img { object-fit: contain; object-position: 50% 50%; }
   /* The other images, waiting out of sight until the work opens. Whichever is pointed at shows large. */
-  .thumbs { flex: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 8px; width: calc(100cqw - var(--gap) - var(--sliver) - var(--w)); height: 100%; padding-left: 8px; }
+  .thumbs { flex: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 8px; width: calc(var(--w) + 2 * var(--gap)); height: 100%; padding-left: 8px; background: var(--paper); }
   .thumbs .frame:only-child, .thumbs .frame:first-child:nth-last-child(2), .thumbs .frame:first-child:nth-last-child(2) + .frame, .thumbs .frame:first-child:nth-last-child(3) { grid-column: 1 / -1; }
   .thumbs .frame.tall:first-child:nth-last-child(2), .thumbs .frame.tall:first-child:nth-last-child(2) + .frame { grid-column: auto; }
-  .thumbs .frame.now::after { border: 3px solid var(--ink); }
+  .thumbs .frame.now::after { border: 3px solid var(--ink); z-index: 1; }
   .thumbs .rest { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(17 17 17 / .72); color: #fff; font-size: 1.25rem; font-weight: 500; }
   .main .big { opacity: 0; background: var(--card, #ECECEC); transition: opacity .2s; }
   .main .big.show { opacity: 1; }
   /* The right-hand work opens leftwards, so its main image stays put */
   .work:nth-child(2) .shot { flex-direction: row-reverse; }
   .work:nth-child(2) .thumbs { padding: 0 8px 0 0; }
-  .row.open .work { width: var(--sliver); }
-  .row.open .work.on { width: calc(100cqw - var(--gap) - var(--sliver)); }
+  /* Opening: the work runs from edge to edge of this side and pushes its neighbour's image out of the way.
+     The neighbour's name stays put underneath, so it can still be pointed at. */
+  .work.on { position: relative; z-index: 1; }
+  .work.on .shot { width: calc(100cqw + 2 * var(--gap)); margin-left: calc(-1 * var(--gap)); }
+  .work.on:nth-child(2) .shot { margin-left: calc(-1 * (var(--w) + 2 * var(--gap))); }
+  .work.on .main { width: calc(var(--w) + var(--gap)); }
+  .work.on.solo .main { width: 100%; }
+  .row.lift .work:not(.on) .shot { transform: translateX(calc(100% + 2 * var(--gap))); }
+  .row.lift .work:not(.on):nth-child(1) .shot { transform: translateX(calc(-100% - 2 * var(--gap))); }
   .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 1.0625rem; line-height: 1.3; font-weight: 500; transition: opacity .2s; }
   .cap .year { font-weight: 400; }
-  .row.open .cap { white-space: nowrap; overflow: hidden; }
-  .row.open .work:not(.on) .cap { opacity: 0; }
+  .cap span:first-child { transition: color .2s; }
+  .row.lift .work:not(.on) .cap span:first-child { color: var(--muted); }
 
   .graphic { margin-top: clamp(64px, 7vw, 104px); scroll-margin-top: 24px; }
   .graphic h2 { margin-bottom: clamp(18px, 2vw, 28px); font-size: clamp(2rem, 3.6vw, 3.25rem); }
@@ -119,11 +129,11 @@
   .glass {
     position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
     background:
-      radial-gradient(90% 100% at 0% 100%, color-mix(in srgb, var(--tint) 9%, transparent), transparent 75%),
-      radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--tint) 6%, transparent), transparent 75%),
-      rgb(253 253 253 / .56);
-    -webkit-backdrop-filter: blur(22px) saturate(1.5);
-    backdrop-filter: blur(22px) saturate(1.5);
+      radial-gradient(90% 100% at 0% 100%, color-mix(in srgb, var(--tint) 17%, transparent), transparent 75%),
+      radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--tint) 11%, transparent), transparent 75%),
+      rgb(253 253 253 / .5);
+    -webkit-backdrop-filter: blur(9px) saturate(1.3);
+    backdrop-filter: blur(9px) saturate(1.3);
     transition: opacity .4s var(--ease), --tint .5s linear;
   }
   .glass.show { opacity: 1; }
@@ -131,8 +141,6 @@
   .row { position: relative; z-index: 0; transition: z-index 0s .4s; }
   .row.lift { z-index: 2; transition: none; }
   .side.previewing .row:not(.lift) { transition: none; }
-  .row.lift .work:not(.on) { opacity: .6; }
-  .row.lift:not(.open) .work:not(.on) { filter: blur(14px); opacity: .45; }
   @media (prefers-reduced-transparency: reduce) {
     .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(253 253 253 / .9); }
   }
@@ -403,7 +411,7 @@ const glass = document.getElementById('glass');
 /* Hover or keyboard focus previews a project: it opens to show all its images */
 const canHover = matchMedia('(min-width: 700px) and (hover: hover)');
 function closeWorks() {
-  side.querySelectorAll('.row.lift').forEach(n => n.classList.remove('lift', 'open'));
+  side.querySelectorAll('.row.lift').forEach(n => n.classList.remove('lift'));
   side.querySelectorAll('.work.on').forEach(n => { n.classList.remove('on'); n.showImage(0); });
 }
 function preview(p, card) {
@@ -413,7 +421,7 @@ function preview(p, card) {
     closeWorks();
     card.classList.add('on');
     card.parentNode.classList.add('lift');
-    if (card.querySelector('.thumbs .frame')) card.parentNode.classList.add('open');
+    card.classList.toggle('solo', !card.querySelector('.thumbs .frame'));
   }
   side.classList.add('previewing');
   glass.style.setProperty('--tint', p.tint || 'transparent');
@@ -452,6 +460,20 @@ function findTint(img, p) {
   } catch (e) { return ''; }
 }
 
+/* If an image sits on one plain colour, that colour. The card uses it, so the picture can spread without cropping. */
+function findBackdrop(img) {
+  try {
+    const n = 48, c = document.createElement('canvas');
+    c.width = c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, n, n);
+    const at = (x, y) => [...g.getImageData(x, y, 1, 1).data];
+    const spots = [at(1, 1), at(n - 2, 1), at(1, n >> 2), at(n - 2, n >> 2)];
+    const same = spots.every(s => s[3] > 250 && s.every((v, i) => Math.abs(v - spots[0][i]) < 5));
+    return same ? `rgb(${spots[0].slice(0, 3).join(' ')})` : '';
+  } catch (e) { return ''; }
+}
+
 const MAX_THUMBS = 4;
 function workCard(p) {
   const main = el('span', { class: 'frame main', 'data-i': 0 });
@@ -478,6 +500,8 @@ function workCard(p) {
   // Phone screens: the first few stand side by side, and only the rest become thumbnails
   cover.addEventListener('load', () => {
     p.tint = findTint(cover, p);
+    const back = !p.color && cover.naturalWidth > cover.naturalHeight && findBackdrop(cover);
+    if (back) { shot.style.setProperty('--card', back); shot.classList.add('plain'); }
     if (cover.naturalWidth >= cover.naturalHeight) return;
     const set = p.images.slice(0, 3);
     main.classList.add('set');
@@ -502,12 +526,15 @@ function workCard(p) {
     big.classList.toggle('tall', thumbs.querySelector(`[data-i="${i}"]`).classList.contains('tall'));
     big.src = p.images[i].src;
   };
-  b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && preview(p, b));
+  // A beat before opening, so passing over a work on the way to another doesn't set it off
+  let wait = 0, pick = 0;
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(preview, 90, p, b); });
   b.addEventListener('pointerover', e => {
     const t = e.pointerType === 'mouse' && b.classList.contains('on') && e.target.closest('.thumbs .frame');
-    if (t) b.showImage(+t.dataset.i);
+    clearTimeout(pick);
+    if (t) pick = setTimeout(b.showImage, 80, +t.dataset.i);
   });
-  b.addEventListener('pointerleave', endPreview);
+  b.addEventListener('pointerleave', () => { clearTimeout(wait); clearTimeout(pick); endPreview(); });
   b.addEventListener('focus', () => b.matches(':focus-visible') && preview(p, b));
   b.addEventListener('blur', endPreview);
   b.addEventListener('click', e => {

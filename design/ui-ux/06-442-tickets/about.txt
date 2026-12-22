@@ -1,0 +1,5 @@
+title: 442 Tickets
+type: Ticket shop
+year:
+
+A website for buying football tickets.

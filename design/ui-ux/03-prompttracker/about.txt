@@ -1,0 +1,5 @@
+title: Prompttracker
+type: SaaS platform
+year:
+
+A platform that helps brands see how often, and where, AI search tools like ChatGPT, Gemini and Grok mention them.
