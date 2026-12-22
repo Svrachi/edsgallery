@@ -142,7 +142,16 @@
   .v-prev { left: var(--pad); } .v-next { right: var(--pad); }
   .v-nav[hidden] { display: none; }
 
-  @media (max-width: 1000px) {
+  /* Narrow window with a mouse: keep both sides, so hovering still works */
+  @media (min-width: 700px) and (max-width: 1000px) and (hover: hover) {
+    nav { flex-wrap: wrap; align-content: center; gap: 0 14px; height: auto; min-height: 64px; padding-top: 10px; }
+    nav a { padding: 5px 0; }
+    .contact { font-size: 0.9375rem; }
+    .what { font-size: 1.0625rem; }
+    .text { font-size: 1rem; }
+    .cap { font-size: 0.9375rem; }
+  }
+  @media (max-width: 1000px) and (hover: none), (max-width: 699px) {
     .page { display: block; }
     .who { position: static; height: auto; padding: 0 var(--pad); }
     .side { min-height: 0; border-left: 0; padding: 24px var(--pad) 0; }
@@ -159,7 +168,7 @@
     footer a { display: inline-block; padding: 4px 0; }
     footer .mail { font-size: clamp(1.625rem, 7.4vw, 4rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; margin: 6px 0; }
   }
-  @media (max-width: 760px) {
+  @media (max-width: 699px) {
     :root { --pad: 16px; --gap: 14px; }
     nav { height: 52px; justify-content: space-between; }
     .face { padding-top: 6px; }
@@ -363,7 +372,7 @@ function showFace(p, peek) {
 }
 
 /* Hover or keyboard focus previews a project: it opens into a strip of its images */
-const canHover = matchMedia('(min-width: 1001px) and (hover: hover)');
+const canHover = matchMedia('(min-width: 700px) and (hover: hover)');
 function closeStrips() {
   side.querySelectorAll('.row.open').forEach(n => n.classList.remove('open'));
   side.querySelectorAll('.work.on').forEach(n => { n.classList.remove('on'); n.querySelector('.strip').style.transform = ''; });
