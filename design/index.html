@@ -67,6 +67,8 @@
   .info { margin-top: 22px; }
   .facts { color: var(--muted); line-height: 1.5; }
   .text { margin-top: 16px; font-size: 1.125rem; line-height: 1.45; max-width: 34rem; }
+  .did { margin-top: 16px; color: var(--muted); max-width: 34rem; }
+  .did:empty { display: none; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--ink); background: none; font-weight: 500; line-height: 1.2; cursor: pointer; }
   .btn:hover { background: var(--ink); color: var(--paper); }
@@ -120,6 +122,9 @@
 
   .graphic { margin-top: clamp(64px, 7vw, 104px); scroll-margin-top: 24px; }
   .graphic h2 { margin-bottom: clamp(18px, 2vw, 28px); font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  .bio p { max-width: 38rem; font-size: 1.3125rem; line-height: 1.45; }
+  .bio p + p { margin-top: 1em; }
+  .bio { min-height: 60svh; }
   .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
   .col { display: grid; gap: var(--gap); }
   .col button { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -238,17 +243,19 @@
       <a href="../">Home</a>
       <a href="#ui-ux">UI/UX</a>
       <a href="#graphic">Graphic</a>
+      <a href="#about-me">About</a>
       <a href="../photography/">Photography</a>
     </nav>
     <div class="face" id="me">
       <h1 class="title"><span>Edward</span> <span>Rebutoc</span></h1>
-      <p class="info what">UI/UX and graphic design</p>
+      <p class="info what">Multimedia designer. I really like designing interfaces. Sometimes branding is fun too.</p>
     </div>
     <div class="face" id="about" hidden>
       <h2 class="title" id="a-title" tabindex="-1"></h2>
       <div class="info">
         <p class="facts" id="a-facts"></p>
         <p class="text" id="a-text"></p>
+        <p class="did" id="a-did"></p>
         <div class="actions">
           <button class="btn" type="button" id="back"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All work</button>
         </div>
@@ -256,7 +263,8 @@
     </div>
     <div class="contact">
       <a href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a><br>
-      <a href="tel:+639053221078">+63 (905) 322-1078</a>
+      <a href="tel:+639053221078">+63 (905) 322-1078</a><br>
+      <a href="https://www.linkedin.com/in/edwardrebutoc/">LinkedIn</a>
     </div>
   </header>
 
@@ -267,6 +275,13 @@
         <h2 class="title">Graphic design</h2>
         <div class="gallery" id="gallery"></div>
       </section>
+      <section class="graphic bio" id="about-me">
+        <h2 class="title">About</h2>
+        <p>Hey! I'm Ed. A multidisciplinary designer. I'm currently working as a UI/UX designer, delivering on our clients' and users' needs. I've dabbled in the creative processes for a wide variety of formats. Web design, video, motion graphics, photography, graphic design, and even physical product designs (can you believe this lol).</p>
+        <p>You ask it, I've probably done or been around it. I love learning new things and solving problems. Whether it be technical like "why is my component broken?" or more abstract concepts like "why is buying a ticket so damn hard?!".</p>
+        <p>And thanks to that, my goal with my designs is to keep it smooth and easy to use, with as little friction as possible.</p>
+        <p>If you're interested, <a href="https://www.linkedin.com/in/edwardrebutoc/">let's talk</a>! Or email me at <a href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a>.</p>
+      </section>
     </div>
     <div class="project" id="project" hidden></div>
   </main>
@@ -275,7 +290,8 @@
 <footer>
   <p>Like what you see? I'm happy to talk about a project.</p>
   <a class="mail" href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a><br>
-  <a href="tel:+639053221078">+63 (905) 322-1078</a>
+  <a href="tel:+639053221078">+63 (905) 322-1078</a><br>
+  <a href="https://www.linkedin.com/in/edwardrebutoc/">LinkedIn</a>
 </footer>
 
 <dialog class="viewer" id="viewer" aria-label="Full-size view">
@@ -298,7 +314,7 @@
 /*
  * HOW TO ADD WORK
  * UI/UX project: make a folder in design/ui-ux/ (number it to set the order, e.g. 05-my-app) with
- *   about.txt     title, type and year lines (optional: color, for the card behind phone screens),
+ *   about.txt     title, type, year and work lines (work: what you did; optional: color, for the card behind phone screens),
  *                 a blank line, then a short caption
  *   your images   jpg, png, webp, gif or svg, in file-name order; the first one is the preview
  *                 (or name one "cover" to choose the preview yourself)
@@ -366,7 +382,7 @@ async function load() {
     return {
       id: p.slug.replace(/^\d+[-_ ]*/, ''),
       title: about.fields.title || prettify(p.slug),
-      type: about.fields.type || '', year: about.fields.year || '',
+      type: about.fields.type || '', year: about.fields.year || '', work: about.fields.work || '',
       color: about.fields.color || '', writeup: about.writeup,
       images: p.images.map(src => ({ src: ROOT + src, name: prettify(baseName(src)) || baseName(src), caption: '' }))
     };
@@ -404,6 +420,7 @@ function showFace(p, peek) {
     $('a-title').textContent = p.title;
     $('a-facts').textContent = [p.type, p.year].filter(Boolean).join(', ');
     $('a-text').textContent = p.writeup;
+    $('a-did').textContent = p.work;
   }
   fitTitle($('a-title'));
 }

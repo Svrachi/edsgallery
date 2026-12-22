@@ -53,7 +53,7 @@ One person who both designs and photographs, presenting each discipline on its o
   - Contact by direct email and phone link, not a booking form.
 - **Current features:** shuffled "All / Random" view, category filter, full-screen lightbox with keyboard and arrow navigation, contact modal.
 - **Technical facts:** files are camera exports (`DSCF####.jpg`) with no titles, captions, dates or locations. The GitHub API is unauthenticated, so it is rate-limited and can fail.
-- **Design portfolio content:** none collected yet (confirmed). The design page launches with clearly marked placeholder projects that Edward replaces.
+- **Design portfolio content:** ten real UI/UX projects, with text taken from Edward's own Framer portfolio (edwardrebutoc.framer.website) where he had written it. Fiatgate, EBANQ and Mijn Visa have captions written from public pages, for him to check. Years are not known yet. Graphic design is still placeholders.
 - **Open:** the bio mentions architecture and future product/event work, but there is no architecture or product folder yet. Adding categories is undecided.
 
 ## Brand Commitments

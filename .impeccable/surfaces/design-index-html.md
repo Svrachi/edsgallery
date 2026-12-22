@@ -21,7 +21,7 @@ OWN-WORLD: #FDFDFD, ink #111111, hairlines #E6E6E6, Host Grotesk 500 for all dis
 
 STORY: Visitor sees who, contact and four UI/UX works with more peeking below. Hovering a work turns the big name into the project's name, type, date and caption, while the work opens sideways to show all its other images as thumbnails at once (up to four, then +N); pointing at one shows it large in the main spot, and moving off brings the first image back. Covers: a large, readable screen on a soft colour, running off the bottom edge only; the whole device need not show. No panning: a cursor-driven filmstrip was tried and dropped because the right-hand work ran backwards; it runs edge to edge of the right side and pushes its neighbour's image away; the neighbour's name stays underneath and can still be hovered, everything else goes behind frosted glass, tinted very faintly with the project's dominant colour (text always sits above the glass, never behind it).  Click views an image full size. Graphic design follows in the same scroll.
 
-CONTENT MODEL: one project = one or more images + name + caption + type + date. No role, no per-image captions.
+CONTENT MODEL: one project = one or more images + name + caption + type + date. Optional work line (what he did), from his Framer site. No per-image captions.
 
 FIRST VIEWPORT: Left third sticky: nav, name on two lines, one-line description, contact at the bottom. Right two thirds scroll: works two by two, two full rows and part of the third. The hovered image never moves from under the cursor. No project pages on desktop. Touch screens: a tap opens the project as its own page with the same details, then its images.
 

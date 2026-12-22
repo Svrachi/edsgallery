@@ -1,0 +1,6 @@
+title: LumaTask
+type: Technology
+year:
+work: Branding, Wireframing, Hi-fidelity designs, Prototyping, Graphic design
+
+Making a virtual assistant service feel premium and approachable, like a calm productivity partner instead of just another tool. The soft gradients and "galaxy" feel set the mood. The real work was making the offer quick to understand.

@@ -1,5 +1,6 @@
 title: Prompttracker
-type: SaaS platform
+type: AI marketing
 year:
+work: Branding, Design system, Hi-fidelity designs, Prototyping, Graphic design
 
-A platform that helps brands see how often, and where, AI search tools like ChatGPT, Gemini and Grok mention them.
+A fun dive into AI tools for brands, helping them see how they show up in searches from ChatGPT, Perplexity and the like. I got to play with dashboards and data viz from scratch. Users needed the key metrics front and center without overwhelming the screen, so we leaned on smart spacing, bold type and simple grids.

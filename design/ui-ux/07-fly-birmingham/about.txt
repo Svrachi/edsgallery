@@ -1,0 +1,6 @@
+title: Fly Birmingham
+type: Travel, premium services
+year:
+work: Wireframing, Hi-fidelity designs, Prototyping, Whitelabeling, Testing
+
+Making fast track and lounge access feel as simple as booking a seat on a flight. People are already stressed about flying, so the booking is very linear: next, next, next, done.

@@ -1,0 +1,6 @@
+title: Deelscootmobiel
+type: Mobility and transport
+year:
+work: Wireframing, Hi-fidelity designs, Prototyping, Testing, Mobile app, Web admin app, Kiosk app
+
+A shared scooter system for cities, mainly for the elderly. I designed three connected experiences: a mobile app, a kiosk and a web admin. Everything is larger than usual, because what's the point of a beautiful but unusable device?

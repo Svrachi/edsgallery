@@ -1,5 +1,6 @@
-title: 442 Tickets
-type: Ticket shop
+title: 442Tickets
+type: Event ticketing
 year:
+work: Branding, Wireframing, User research, Hi-fidelity designs, Prototyping, Testing
 
-A website for buying football tickets.
+One of my first few real projects as a UI/UX designer, and it actually went live! Fans need a lot of info to buy a ticket, so we couldn't hide it behind tooltips. Creative spacing and type hierarchy kept it all visible.

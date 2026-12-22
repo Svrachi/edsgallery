@@ -1,0 +1,6 @@
+title: Engel
+type: Apparel
+year:
+work: Branding, Wireframing, Hi-fidelity designs, Prototyping, Testing
+
+A redesign of Engel Kleidung's online shop to improve navigation and reflect the brand's elegance. A stylish brand IS supposed to have a stylish website. It can't just be a simple shopping site.
