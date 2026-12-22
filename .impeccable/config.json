@@ -13,5 +13,6 @@
         "reason": "viewer <img> sits in a closed <dialog>; its src is set by JS before the dialog opens"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }
