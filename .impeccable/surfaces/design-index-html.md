@@ -11,18 +11,18 @@ Scope: `/` (landing chooser) and `/design/` (design portfolio). `/photography/` 
 Mode: landing = Persuade-lite (pick a field); design = Experience (the work leads).
 Audience/job: prospective clients and employers pick a field, judge the work, reach Edward.
 Proof: no design work collected yet; ship clearly labelled placeholder projects. Real photos exist for the landing's photography tile.
-Constraints: static, no build; folder-drop publishing (`design/ui-ux/<slug>/about.txt`, images, optional same-name `.txt` captions); existing contact details; Hanken Grotesk on landing and design; photography still Jost + Spline Sans Mono.
+Constraints: static, no build; folder-drop publishing (`design/ui-ux/<slug>/about.txt`, images, optional same-name `.txt` captions); existing contact details; Host Grotesk on landing and design; photography still Jost + Spline Sans Mono.
 
 ## Direction contract
 
-THESIS: The design portfolio is the front cover of a magazine printed on toothy paper: the name is the masthead, one abstract artwork sits framed on plain paper with no text over it, the project titles are the cover lines, and the UI/UX work is laid across the bottom as prints. Refuses the halftone/riso zine (v2, "looks a little weird"), the dark design-app costume (v1) and the generic card grid.
+THESIS: A plain, confident index of work built on the structure of a24films.com/films (structure only, not its brand): white page, hairline columns, very large medium-weight headings, big images, tiny captions. The work supplies the colour. Refuses everything tried before it: dark design-app costume, riso halftones, paper texture, fluted glass, orange masthead.
 
-OWN-WORLD: Warm paper #F3E7DB with a lit paper-tooth texture multiplied over the whole page; near-black ink #1C1815; orange #FF5A1F for the masthead and email; cyan #3BC1CA, deep teal #043F39 and peach #F2C59F from the cover art (WebGL fluted glass over a soft gradient, assets/fluted.js). Images get lifted blacks and grain so they read as printed; the viewer stays clean. Hanken Grotesk only, 900 for display.
+OWN-WORLD: #FDFDFD, ink #111111, hairlines #E6E6E6, Host Grotesk 500 for all display (user asked for a Google font close to the A24 one, not Geist or Inter), Spline Sans Mono for years only. Square corners, no shadows. Orange #FF5A1F only on the landing tile and text selection.
 
-STORY: Visitor reads the name, sees the project titles and contact, looks across 2-3 UI/UX prints with short notes, scrolls sideways for more, browses graphic work, then emails.
+STORY: Visitor sees who, contact and four UI/UX works at once; scrolls to the project index with write-ups, then graphic design, then the email.
 
-FIRST VIEWPORT: Small nav strap, full-width masthead on plain paper; below it cover lines left, one framed fluted-glass plate in the middle column, contact right, UI/UX prints with the next one peeking from the right.
+FIRST VIEWPORT: Three columns. Left: nav, name on two lines, one-line description, contact at the bottom. Right two columns: four works, two by two, all visible without scrolling. Phone: name on one line, contact, the same four works two by two.
 
-FORM: seed: none (pinned) - "really does look like the front page of a magazine", "a texture filter that adds a grainy/papery textured look to the site + the images", "tactile paper feel", the fluted gradient image the user made in pryzm.design, "the background with the fluted glass makes it unreadable ... something more subtle ... art magazines for reference"; layout cues from a24films.com/films; earlier pins still hold: 2-3 works visible with the rest peeking, UI/UX first with short write-ups, graphic as a plain gallery, orange + teal, Hanken Grotesk, light paper.
+FORM: seed: none (pinned) - "essentials + 3-4 sample works should be immediately visible, then they can scroll down further for more works", "use the a24 site as the basis"; UI/UX first with short write-ups, graphic as a plain gallery without them.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

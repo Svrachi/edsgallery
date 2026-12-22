@@ -7,7 +7,7 @@
 <meta name="description" content="Edward Rebutoc: graphic and UI/UX design, and photography.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #FDFDFD;
@@ -15,7 +15,6 @@
     --muted: #5E5E5E;
     --line: #E6E6E6;
     --orange: #FF5A1F;
-    --teal: #0B6E69;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --mono: 'Spline Sans Mono', ui-monospace, monospace;
   }
@@ -25,14 +24,14 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    font-family: 'Host Grotesk', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
   }
   ::selection { background: var(--ink); color: var(--paper); }
-  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .mono { font-family: var(--mono); letter-spacing: -0.02em; }
 
   header {
@@ -46,8 +45,8 @@
     margin: 0;
     font-size: clamp(3.25rem, 10vw, 8.5rem);
     line-height: 0.86;
-    font-weight: 800;
-    letter-spacing: -0.05em;
+    font-weight: 500;
+    letter-spacing: -0.045em;
   }
   .tagline { margin: 18px 0 0; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; }
   .contact { text-align: right; font-size: 0.9rem; line-height: 1.8; }
@@ -82,8 +81,8 @@
     margin: 0;
     font-size: clamp(2.25rem, 11cqi, 5.5rem);
     line-height: 0.9;
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-weight: 500;
+    letter-spacing: -0.04em;
   }
   .tile-sub { margin: 10px 0 0; font-size: 0.85rem; text-transform: uppercase; }
   .arrow {
@@ -97,20 +96,10 @@
   .arrow svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .tile:hover .arrow, .tile:focus-visible .arrow { transform: translateX(6px); }
 
-  /* Design tile: the cover artwork of the design page, on the same paper */
-  .tile-design { color: #1C1815; background: #F3E7DB; }
-  .tile-design::after {
-    content: "";
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: url("assets/paper.webp") 0 0 / 320px;
-    mix-blend-mode: multiply;
-  }
-  .tile-art { flex: 1; min-height: 0; margin-bottom: 24px; background: #3BC1CA; }
-  .tile-art canvas { display: block; width: 100%; height: 100%; }
-  .tile-design .tile-name { color: #D43A08; font-weight: 900; }
-  .tile-design .tile-sub { color: #1C1815; }
-  .tile-design .arrow { border-color: transparent; background: #1C1815; color: #F3E7DB; }
-  .tile-design:hover .arrow, .tile-design:focus-visible .arrow { background: var(--orange); color: #1C1815; }
+  /* Design tile: one flat colour, so it holds up next to the photo */
+  .tile-design { color: var(--ink); background: var(--orange); }
+  .tile-design .arrow { color: var(--ink); }
+  .tile-design:hover .arrow, .tile-design:focus-visible .arrow { background: var(--ink); border-color: var(--ink); color: #fff; }
 
   /* Photography tile: one of Edward's own frames, full bleed */
   .tile-photo { color: #fff; background: #222; }
@@ -156,7 +145,6 @@
 
   <main>
     <a class="tile tile-design" href="design/">
-      <div class="tile-art" aria-hidden="true"><canvas id="tile-art"></canvas></div>
       <div class="tile-bottom">
         <div>
           <p class="tile-name">Design</p>
@@ -178,7 +166,6 @@
     </a>
   </main>
 
-  <script src="assets/fluted.js"></script>
   <script>
     // A different one of Edward's own frames on each visit.
     const picks = [
@@ -192,7 +179,6 @@
     img.src = src;
     img.alt = alt + ', photographed by Edward';
 
-    fluted(document.getElementById('tile-art'), { center: [.48, .48], size: [.36, .34], flute: 30 });
   </script>
 </body>
 </html>

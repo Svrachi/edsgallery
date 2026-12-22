@@ -8,222 +8,170 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #F3E7DB;
-    --ink: #1C1815;
-    --ink-2: #57493F;
+    --paper: #FDFDFD;
+    --ink: #111111;
+    --muted: #6A6A6A;
+    --line: #E6E6E6;
     --orange: #FF5A1F;
-    --cyan: #3BC1CA;
-    --deep: #043F39;
-    --peach: #F2C59F;
-    --pad: clamp(16px, 2.6vw, 40px);
+    --pad: 24px;
+    --gap: 24px;
+    --big: clamp(3rem, 6.6vw, 6rem);
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  html { scroll-behavior: smooth; }
   body {
-    position: relative;
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Hanken Grotesk', system-ui, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
+    font-family: 'Host Grotesk', system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
-  /* The sheet itself: paper tooth pressed into everything, and it scrolls with the page */
-  body::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 90;
-    pointer-events: none;
-    background: url("../assets/paper.webp") 0 0 / 320px;
-    mix-blend-mode: multiply;
-  }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  a, button { color: inherit; font: inherit; }
+  a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
   ::selection { background: var(--orange); color: var(--ink); }
-  :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; }
-  .icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .year { font-family: 'Spline Sans Mono', ui-monospace, monospace; letter-spacing: -0.03em; color: var(--muted); }
 
-  /* Anything printed on the sheet: blacks lifted a little, grain in the ink */
-  .sheet { position: relative; display: block; overflow: hidden; isolation: isolate; }
-  .sheet::before, .sheet::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  .sheet::before { background: #2B211A; mix-blend-mode: screen; }
-  .sheet::after { background: url("../assets/grain.webp") 0 0 / 256px; mix-blend-mode: hard-light; opacity: .26; }
+  h1, h2 { font-size: var(--big); line-height: 0.9; font-weight: 500; letter-spacing: -0.04em; }
 
-  /* ---------- Cover ---------- */
-  .cover {
+  /* ---------- Opening screen: who, contact, four works ---------- */
+  .open {
     position: relative;
-    isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 calc(var(--gap) * 2);
     min-height: 100svh;
-    overflow: hidden;
+    padding: 0 var(--pad) 28px;
   }
-  /* The one artwork on the cover, framed by plain paper. No text goes over it. */
-  .art { height: clamp(180px, 30svh, 460px); background: var(--cyan); }
-  .art canvas { display: block; width: 100%; height: 100%; }
+  /* Column lines */
+  .open::before, .open::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .open::before { left: calc((100% - 2 * var(--pad) - 4 * var(--gap)) / 3 + var(--pad) + var(--gap)); }
+  .open::after { right: calc((100% - 2 * var(--pad) - 4 * var(--gap)) / 3 + var(--pad) + var(--gap)); }
 
-  .strap {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px var(--pad) 0;
-    font-weight: 600;
-    font-size: 0.9375rem;
-  }
-  .strap nav { display: flex; gap: clamp(14px, 2vw, 28px); }
-  .strap a { text-decoration: none; padding: 6px 0; }
-  .strap a:hover, .contact a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .who { display: flex; flex-direction: column; }
+  nav { display: flex; gap: 22px; height: 64px; align-items: center; font-size: 0.9375rem; font-weight: 500; }
+  nav a { text-decoration: none; padding: 8px 0; }
+  nav a:hover { text-decoration: underline; }
+  .who h1 { margin: 10px 0 0 -0.035em; }
+  .who h1 span { display: block; }
+  .who .what { margin-top: 24px; font-size: 1.3125rem; line-height: 1.3; }
+  .contact { margin-top: auto; font-size: 1.3125rem; line-height: 1.45; }
+  .contact a { text-decoration-color: transparent; transition: text-decoration-color .2s; }
+  .contact a:hover { text-decoration-color: currentColor; }
 
-  .masthead {
-    margin: 0;
-    padding: 0 var(--pad);
-    font-size: 14.35vw;
-    line-height: 0.9;
-    font-weight: 900;
-    letter-spacing: -0.055em;
-    white-space: nowrap;
-    color: #E5400A;
-  }
-  .masthead span { margin-left: -0.05em; }
+  .works { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px calc(var(--gap) * 2); align-content: start; padding-top: 24px; }
+  .works .status { grid-column: 1 / -1; }
 
-  .lines {
-    display: grid;
-    grid-template-columns: repeat(2, clamp(200px, 29.5vw, 560px)) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(12px, 1.4vw, 22px);
-    padding: clamp(14px, 2vh, 28px) var(--pad) clamp(14px, 2.2vh, 36px);
-  }
-  .index { list-style: none; margin: -3px 0 0; padding: 0; max-width: 21rem; }
-  .index button {
-    display: block;
-    padding: 3px 0;
-    border: 0;
-    background: none;
-    text-align: left;
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    cursor: pointer;
-  }
-  .index button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .contact { text-align: right; font-weight: 600; line-height: 1.6; }
-  .contact a { text-decoration: none; }
-  .contact p { margin: 0 0 10px; max-width: 15rem; margin-left: auto; font-weight: 800; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.15; letter-spacing: -0.02em; }
-
-  /* ---------- UI/UX: prints laid across the cover ---------- */
-  .row {
-    position: relative;
-    display: flex;
-    gap: clamp(12px, 1.4vw, 22px);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-left: var(--pad);
-    padding: 6px var(--pad) 14px;
-    scrollbar-width: none;
-  }
-  .row::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 clamp(280px, 29.5vw, 560px); scroll-snap-align: start; }
-  .shot {
-    width: 100%;
-    aspect-ratio: 8 / 5;
-    padding: 0;
-    border: 0;
-    background: var(--card);
-    cursor: zoom-in;
-    box-shadow: 0 1px 2px rgba(28, 24, 21, .28), 0 18px 28px -18px rgba(28, 24, 21, .55);
-  }
-  .shot img { position: absolute; transition: transform .9s var(--ease); }
+  .work { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .shot { position: relative; display: block; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; background: var(--card, #ECECEC); }
+  .open .shot { aspect-ratio: 7 / 5; max-height: calc((100svh - 196px) / 2); }
+  .shot img { position: absolute; transition: transform .8s var(--ease); }
   .shot.wide img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-  .shot.wide:hover img { transform: scale(1.025); }
-  .shot.tall img { top: 11%; width: 27%; left: calc(50% + (var(--i) - (var(--n) - 1) / 2) * 31% - 13.5%); border-radius: 5% / 2.4%; box-shadow: 0 10px 18px -8px rgba(28, 24, 21, .5); }
-  .shot.tall:hover img { transform: translateY(calc(-3% - var(--i) * 1.5%)); }
-  .card h3 { margin: 14px 0 0; font-size: 1.25rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; }
-  .card .meta { margin: 3px 0 0; font-size: 0.9375rem; color: var(--ink-2); font-weight: 500; }
-  .card .text { margin: 8px 0 0; max-width: 60ch; font-size: 0.9375rem; line-height: 1.5; }
-  .card .live { display: inline-block; margin-top: 8px; font-weight: 700; text-underline-offset: 3px; }
+  .work:hover .wide img { transform: scale(1.02); }
+  .shot.tall img { top: 12%; width: 25%; left: calc(50% + (var(--i) - (var(--n) - 1) / 2) * 29% - 12.5%); border-radius: 5% / 2.4%; }
+  .work:hover .tall img { transform: translateY(-3%); }
+  .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 1.125rem; line-height: 1.25; font-weight: 500; }
+  .cap .year { font-weight: 400; }
+  .work .kind { display: block; margin-top: 2px; font-size: 0.9375rem; color: var(--muted); }
+  .work:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-  .arrows { display: flex; gap: 8px; justify-content: flex-end; padding: 0 var(--pad) 18px; }
-  .arrow-btn {
-    display: grid; place-items: center;
-    width: 46px; height: 46px;
-    border: 0; border-radius: 50%;
-    background: var(--ink); color: var(--paper);
-    cursor: pointer;
-    transition: background-color .2s, color .2s, opacity .2s;
-  }
-  .arrow-btn:hover:not(:disabled) { background: var(--orange); color: var(--ink); }
-  .arrow-btn:disabled { opacity: .22; cursor: default; }
+  /* ---------- Sections below ---------- */
+  .block { margin: clamp(72px, 8vw, 120px) var(--pad) 0; padding-top: 14px; border-top: 1px solid var(--ink); }
+  .block h2 { margin-left: -0.035em; }
+  .more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gap); margin-top: clamp(32px, 4vw, 56px); }
+  .more:empty { display: none; }
 
-  /* ---------- Graphic design ---------- */
-  .graphic { padding: clamp(72px, 9vw, 140px) var(--pad) clamp(80px, 10vw, 150px); }
-  .graphic h2 {
-    margin: 0 0 clamp(20px, 3vw, 44px) -0.05em;
-    font-size: clamp(3rem, 11.6vw, 13rem);
-    line-height: 0.86;
-    font-weight: 900;
-    letter-spacing: -0.055em;
-    color: var(--deep);
+  /* Project index with the write-ups */
+  .list { list-style: none; margin-top: clamp(32px, 4vw, 56px); }
+  .list li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px var(--gap);
+    padding: 14px 0 34px;
+    border-top: 1px solid var(--line);
   }
-  .gallery { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 22px); align-items: start; }
-  .col { display: grid; gap: clamp(10px, 1.4vw, 22px); }
-  .col:nth-child(even) { margin-top: clamp(28px, 6vw, 96px); }
-  .col button { width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; box-shadow: 0 1px 2px rgba(28, 24, 21, .28), 0 18px 28px -18px rgba(28, 24, 21, .5); }
-  .col img { display: block; width: 100%; height: auto; transition: transform .9s var(--ease); }
+  .list .year { grid-column: span 2; font-size: 1.125rem; }
+  .list h3 { grid-column: span 5; font-size: clamp(1.625rem, 2.9vw, 2.625rem); line-height: 1.02; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+  .list h3 button { padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; line-height: inherit; cursor: pointer; }
+  .list h3 button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .list .facts { grid-column: span 2; font-size: 0.9375rem; color: var(--muted); }
+  .list .text { grid-column: span 3; }
+  .list .text a { display: inline-block; margin-top: 10px; font-weight: 500; }
+
+  .gallery { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
+  .col { display: grid; gap: var(--gap); }
+  .col button { width: 100%; padding: 0; border: 0; background: none; overflow: hidden; cursor: pointer; }
+  .col img { display: block; width: 100%; height: auto; transition: transform .8s var(--ease); }
   .col button:hover img { transform: scale(1.02); }
 
-  .status { padding: 24px; background: var(--paper); max-width: 34rem; }
-  .status p { margin: 0; }
-  .status button { margin-top: 14px; padding: 10px 16px; border: 0; background: var(--ink); color: var(--paper); font-weight: 700; cursor: pointer; }
+  .status button { margin-top: 14px; padding: 9px 14px; border: 1px solid var(--ink); background: none; font-weight: 500; cursor: pointer; }
+  .status button:hover { background: var(--ink); color: var(--paper); }
 
-  /* ---------- Back cover ---------- */
-  footer { padding: clamp(56px, 8vw, 120px) var(--pad) 28px; background: var(--deep); color: var(--paper); }
-  footer p { margin: 0 0 12px; font-size: 1.25rem; font-weight: 600; }
-  .big-mail { display: block; margin-left: -0.04em; font-size: 7.3vw; line-height: 1; font-weight: 900; letter-spacing: -0.05em; text-decoration: none; color: var(--orange); }
-  .big-mail:hover { color: var(--peach); }
-  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(40px, 6vw, 88px); font-weight: 600; }
-  .foot-row a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  footer :focus-visible { outline-color: var(--peach); }
+  footer.block { padding-bottom: 28px; }
+  footer p { font-size: 1.3125rem; margin-top: 6px; }
+  footer .mail { display: inline-block; margin: 18px 0 clamp(56px, 7vw, 104px) -0.04em; font-size: clamp(1.75rem, 6.6vw, 6rem); line-height: 1; font-weight: 500; letter-spacing: -0.04em; text-decoration: none; }
+  footer .mail:hover { color: #C2410C; }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 
-  /* ---------- Viewer (clean, so the work can be judged) ---------- */
+  /* ---------- Viewer ---------- */
   dialog.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
   dialog.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: fade .3s var(--ease); }
   @keyframes fade { from { opacity: 0; } }
-  .v-top, .v-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--pad); }
-  .v-title { margin: 0; font-weight: 800; }
-  .v-title span { color: var(--ink-2); font-weight: 500; }
-  .v-count { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .arrow-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; }
+  .arrow-btn:hover { background: var(--ink); color: var(--paper); }
+  .v-top, .v-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad); }
+  .v-title { font-weight: 500; font-size: 1.125rem; }
+  .v-title span { color: var(--muted); font-weight: 400; }
+  .v-count { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
   .v-stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 92px; }
   .v-stage img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; display: block; }
-  .v-caption { margin: 0; max-width: 46rem; }
+  .v-caption { max-width: 46rem; }
   .v-prev, .v-next { position: absolute; top: 50%; transform: translateY(-50%); }
   .v-prev { left: var(--pad); } .v-next { right: var(--pad); }
   .v-nav[hidden] { display: none; }
 
+  @media (max-width: 1000px) {
+    .open { display: block; min-height: 0; padding-bottom: 0; }
+    .open::before, .open::after { display: none; }
+    .open .shot { max-height: none; }
+    .who h1 { font-size: min(13.2vw, 6rem); white-space: nowrap; }
+    .who h1 span { display: inline; }
+    .contact { margin-top: 4px; }
+    .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .list .year { grid-column: 1 / -1; }
+    .list h3 { grid-column: 1 / -1; }
+    .list .facts { grid-column: span 4; }
+    .list .text { grid-column: span 8; }
+  }
   @media (max-width: 760px) {
-    .masthead { white-space: normal; font-size: 26.5vw; line-height: 0.82; padding-top: 6px; }
-    .masthead span { display: block; }
-    .lines { grid-template-columns: 1fr auto; gap: 18px 16px; }
-    .art { grid-column: 1 / -1; order: 3; height: 150px; }
-    .index button { padding: 5px 0; font-size: 1rem; }
-    .contact { font-size: 0.875rem; }
-    .contact p { font-size: 1rem; }
-    .card { flex-basis: 76vw; }
+    :root { --pad: 16px; --gap: 14px; }
+    nav { height: 52px; justify-content: space-between; }
+    .who h1 { margin-top: 8px; }
+    .who .what { margin-top: 12px; font-size: 1.0625rem; }
+    .contact { margin-top: 2px; font-size: 1.0625rem; }
+    .contact a { display: inline-block; padding: 3px 0; }
+    .works { gap: 20px var(--gap); padding-top: 22px; }
+    .shot, .open .shot { aspect-ratio: 4 / 3; }
+    .cap { margin-top: 8px; font-size: 1rem; }
+    .cap .year { display: none; }
+    .work .kind { font-size: 0.875rem; }
+    .list .facts, .list .text { grid-column: 1 / -1; }
     .v-stage { padding: 0 8px; }
-    .v-prev, .v-next { top: auto; bottom: -62px; transform: none; }
-    .v-prev { left: auto; right: calc(var(--pad) + 54px); }
-    .v-bottom { padding-right: 132px; min-height: 76px; }
+    .v-prev, .v-next { top: auto; bottom: -60px; transform: none; }
+    .v-prev { left: auto; right: calc(var(--pad) + 52px); }
+    .v-bottom { padding-right: 126px; min-height: 76px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -236,44 +184,39 @@
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
 </svg>
 
-<header class="cover" id="top">
-  <div class="strap">
-    <a href="../">Home</a>
-    <nav aria-label="Sections">
+<header class="open">
+  <div class="who">
+    <nav aria-label="Main">
+      <a href="../">Home</a>
       <a href="#ui-ux">UI/UX</a>
       <a href="#graphic">Graphic</a>
       <a href="../photography/">Photography</a>
     </nav>
-  </div>
-  <h1 class="masthead"><span>Edward</span> <span>Rebutoc</span></h1>
-  <div class="lines">
-    <ul class="index" id="index" aria-label="UI/UX projects"></ul>
-    <div class="art" aria-hidden="true"><canvas id="art"></canvas></div>
+    <h1><span>Edward</span> <span>Rebutoc</span></h1>
+    <p class="what">UI/UX and graphic design</p>
     <div class="contact">
-      <p>UI/UX and graphic design</p>
       <a href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a><br>
       <a href="tel:+639053221078">+63 (905) 322-1078</a>
     </div>
   </div>
-  <section id="ui-ux" aria-label="UI/UX projects">
-    <div class="row" id="row" tabindex="0" role="group" aria-label="UI/UX projects, scrolls sideways"></div>
-    <div class="arrows">
-      <button class="arrow-btn" type="button" id="row-prev" aria-label="Previous projects" disabled><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-      <button class="arrow-btn" type="button" id="row-next" aria-label="More projects"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-    </div>
-  </section>
+  <div class="works" id="works"></div>
 </header>
 
 <main>
-  <section class="graphic" id="graphic">
+  <section class="block" id="ui-ux">
+    <h2>UI/UX projects</h2>
+    <div class="more" id="more"></div>
+    <ul class="list" id="list"></ul>
+  </section>
+  <section class="block" id="graphic">
     <h2>Graphic design</h2>
     <div class="gallery" id="gallery"></div>
   </section>
 </main>
 
-<footer>
+<footer class="block">
   <p>Like what you see? I'm happy to talk about a project.</p>
-  <a class="big-mail" href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a>
+  <a class="mail" href="mailto:edwardrebutoc@gmail.com">edwardrebutoc@gmail.com</a>
   <div class="foot-row">
     <a href="tel:+639053221078">+63 (905) 322-1078</a>
     <a href="../photography/">I also shoot photos. See my photography</a>
@@ -296,15 +239,16 @@
   </div>
 </dialog>
 
-<script src="../assets/fluted.js"></script>
 <script>
 /*
  * HOW TO ADD WORK
  * UI/UX project: make a folder in design/ui-ux/ (number it to set the order, e.g. 05-my-app) with
- *   about.txt     title, type, year, role (and optional link) lines, a blank line, then a short write-up
+ *   about.txt     title, type, year, role lines (optional: link, and color for the card behind phone screens),
+ *                 a blank line, then a short write-up
  *   your images   jpg, png, webp, gif or svg, in file-name order; the first one is the preview
  *                 (or name one "cover" to choose the preview yourself)
  *   1-home.txt    optional one-line note for the image with the same name
+ * The first four projects fill the opening screen. Later ones follow under them.
  * Graphic design: drop images straight into design/graphic/. No write-ups needed.
  * Push to GitHub and the page picks them up.
  */
@@ -314,8 +258,6 @@ const IMG_RE = /\.(jpe?g|png|webp|gif|svg)$/i;
 const $ = (id) => document.getElementById(id);
 const sortNum = (a, b) => a.localeCompare(b, undefined, { numeric: true });
 
-const row = $('row');
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let projects = [];
 let graphics = [];
 
@@ -370,7 +312,7 @@ async function load() {
     return {
       title: about.fields.title || prettify(p.slug),
       type: about.fields.type || '', year: about.fields.year || '', role: about.fields.role || '',
-      link: about.fields.link || '', writeup: about.writeup,
+      link: about.fields.link || '', color: about.fields.color || '', writeup: about.writeup,
       images: p.images.map((src, i) => ({ src: ROOT + src, name: prettify(baseName(src)) || baseName(src), caption: caps[i] }))
     };
   }));
@@ -384,80 +326,73 @@ function el(tag, attrs = {}, kids = []) {
   return n;
 }
 const status = (text, kid) => el('div', { class: 'status' }, [el('p', { text }), kid]);
-const CARD_COLOURS = ['#FF5A1F', '#3BC1CA', '#F2C59F', '#043F39'];
+const OPENING = 4;
 
-function renderRow() {
-  row.innerHTML = '';
-  $('index').innerHTML = '';
+function workCard(p) {
+  const shot = el('span', { class: 'shot wide' });
+  if (p.color && CSS.supports('color', p.color)) shot.style.setProperty('--card', p.color);
+  const cover = el('img', { alt: '', decoding: 'async' });
+  // Phone screens stand side by side on a card; wide screens fill it.
+  cover.addEventListener('load', () => {
+    if (cover.naturalWidth >= cover.naturalHeight) return;
+    const set = p.images.slice(0, 3);
+    shot.classList.replace('wide', 'tall');
+    shot.style.setProperty('--n', set.length);
+    cover.style.setProperty('--i', 0);
+    set.slice(1).forEach((im, i) => shot.appendChild(el('img', { src: im.src, alt: '', decoding: 'async', style: `--i:${i + 1}` })));
+  }, { once: true });
+  cover.src = p.images[0].src;
+  shot.appendChild(cover);
+  const b = el('button', { class: 'work', type: 'button' }, [
+    shot,
+    el('span', { class: 'cap' }, [el('span', { class: 'name', text: p.title }), p.year ? el('span', { class: 'year', text: p.year }) : null]),
+    p.type ? el('span', { class: 'kind', text: p.type }) : null
+  ]);
+  b.addEventListener('click', () => openViewer(p.title, p.images, 0, b));
+  return b;
+}
+
+function renderProjects() {
   if (!projects.length) {
-    row.appendChild(status('No UI/UX projects yet. Add a folder to design/ui-ux/ and push it to GitHub.'));
-    updateArrows();
+    $('works').replaceChildren(status('No UI/UX projects yet. Add a folder to design/ui-ux/ and push it to GitHub.'));
+    $('ui-ux').hidden = true;
     return;
   }
-  projects.forEach((p, pi) => {
-    const shot = el('button', { class: 'shot sheet wide', type: 'button', style: `--card:${CARD_COLOURS[pi % CARD_COLOURS.length]}`, 'aria-label': `View ${p.title}, ${p.images.length} image${p.images.length > 1 ? 's' : ''}` });
-    const cover = el('img', { src: p.images[0].src, alt: '', decoding: 'async' });
-    // Phone screens stand side by side on a coloured card; wide screens fill it.
-    cover.addEventListener('load', () => {
-      if (cover.naturalWidth >= cover.naturalHeight) return;
-      const set = p.images.slice(0, 3);
-      shot.classList.replace('wide', 'tall');
-      shot.style.setProperty('--n', set.length);
-      cover.style.setProperty('--i', 0);
-      set.slice(1).forEach((im, i) => shot.appendChild(el('img', { src: im.src, alt: '', decoding: 'async', style: `--i:${i + 1}` })));
-    }, { once: true });
-    shot.appendChild(cover);
-    shot.addEventListener('click', () => openViewer(p.title, p.images, 0, shot));
-    const card = el('article', { class: 'card' }, [
-      shot,
-      el('h3', { text: p.title }),
-      el('p', { class: 'meta', text: [p.type, p.year, p.role].filter(Boolean).join(', ') }),
-      p.writeup ? el('p', { class: 'text', text: p.writeup }) : null,
-      p.link ? el('a', { class: 'live', href: p.link, target: '_blank', rel: 'noopener', text: 'View live project' }) : null
+  $('works').replaceChildren(...projects.slice(0, OPENING).map(workCard));
+  $('more').replaceChildren(...projects.slice(OPENING).map(workCard));
+  $('list').replaceChildren(...projects.map(p => {
+    const open = el('button', { type: 'button', text: p.title });
+    open.addEventListener('click', () => openViewer(p.title, p.images, 0, open));
+    return el('li', {}, [
+      el('span', { class: 'year', text: p.year }),
+      el('h3', {}, open),
+      el('p', { class: 'facts', text: p.role || p.type }),
+      el('div', { class: 'text' }, [
+        p.writeup ? el('p', { text: p.writeup }) : null,
+        p.link ? el('a', { href: p.link, target: '_blank', rel: 'noopener', text: 'View live project' }) : null
+      ])
     ]);
-    row.appendChild(card);
-    const jump = el('button', { type: 'button', text: p.title });
-    jump.addEventListener('click', () => {
-      card.scrollIntoView({ inline: 'start', block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
-      shot.focus({ preventScroll: true });
-    });
-    $('index').appendChild(el('li', {}, jump));
-  });
-  updateArrows();
+  }));
 }
 
 const narrow = matchMedia('(max-width: 760px)');
 function renderGallery() {
   const g = $('gallery');
-  g.innerHTML = '';
   if (!graphics.length) {
-    g.appendChild(status('No graphic work yet. Drop images into design/graphic/ and push them to GitHub.'));
+    g.replaceChildren(status('No graphic work yet. Drop images into design/graphic/ and push them to GitHub.'));
     return;
   }
-  const n = narrow.matches ? 2 : 3;
+  const n = narrow.matches ? 2 : 4;
   g.style.setProperty('--cols', n);
-  const cols = Array.from({ length: n }, () => g.appendChild(el('div', { class: 'col' })));
+  const cols = Array.from({ length: n }, () => el('div', { class: 'col' }));
   graphics.forEach((img, i) => {
-    const b = el('button', { class: 'sheet', type: 'button', 'aria-label': `View ${img.name}` }, el('img', { src: img.src, alt: img.name, loading: 'lazy', decoding: 'async' }));
+    const b = el('button', { type: 'button', 'aria-label': `View ${img.name}` }, el('img', { src: img.src, alt: img.name, loading: 'lazy', decoding: 'async' }));
     b.addEventListener('click', () => openViewer('Graphic design', graphics, i, b));
     cols[i % n].appendChild(b);
   });
+  g.replaceChildren(...cols);
 }
 narrow.addEventListener('change', () => graphics.length && renderGallery());
-
-/* ---------- Row arrows ---------- */
-function updateArrows() {
-  $('row-prev').disabled = row.scrollLeft < 8;
-  $('row-next').disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8;
-}
-function scrollRow(dir) {
-  const card = row.querySelector('.card');
-  const stepPx = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap) : row.clientWidth * 0.8;
-  row.scrollBy({ left: dir * stepPx, behavior: calm.matches ? 'auto' : 'smooth' });
-}
-$('row-prev').addEventListener('click', () => scrollRow(-1));
-$('row-next').addEventListener('click', () => scrollRow(1));
-row.addEventListener('scroll', updateArrows, { passive: true });
 
 /* ---------- Viewer ---------- */
 const viewer = $('viewer');
@@ -482,22 +417,19 @@ viewer.addEventListener('click', e => { if (e.target === viewer || e.target.clas
 viewer.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
 /* ---------- Start ---------- */
-fluted($('art'), { center: [.5, .5], size: [.36, .36], flute: 24 });
-
 async function start() {
-  row.replaceChildren(status('Loading projects…'));
+  $('works').replaceChildren(status('Loading projects…'));
   try {
     await load();
-    renderRow();
+    renderProjects();
     renderGallery();
   } catch (err) {
     console.error(err);
     const retry = el('button', { type: 'button', text: 'Try again' });
     retry.addEventListener('click', start);
-    row.replaceChildren(status("Couldn't load the work from GitHub. It limits how often a page can ask, so wait a minute and try again.", retry));
+    $('works').replaceChildren(status("Couldn't load the work from GitHub. It limits how often a page can ask, so wait a minute and try again.", retry));
   }
 }
-addEventListener('resize', updateArrows);
 start();
 </script>
 </body>

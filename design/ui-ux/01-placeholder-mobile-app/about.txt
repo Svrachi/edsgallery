@@ -2,5 +2,6 @@ title: Placeholder: Mobile app
 type: UI/UX · Mobile app
 year: 2026
 role: UI/UX design
+color: #FF5A1F
 
 Placeholder project, not real work. Replace this folder with one of your own: two or three sentences on what the product is, who it's for and what you designed.

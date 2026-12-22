@@ -2,5 +2,6 @@ title: Placeholder: Banking app
 type: UI/UX · Mobile app
 year: 2024
 role: UI design
+color: #1F4A40
 
 Placeholder project, not real work. Replace with a real one: the product in a sentence, and the part you designed.
