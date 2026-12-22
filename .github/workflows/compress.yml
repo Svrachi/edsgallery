@@ -34,7 +34,10 @@ jobs:
             fi
           done
 
+      - name: Make small versions and the photo list for the photography page
+        run: python3 .github/scripts/photo_wall.py
+
       - name: Commit Compressed Images
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Auto-compress heavy images to 500KB"
+          commit_message: "Auto-compress images and update the photography page"

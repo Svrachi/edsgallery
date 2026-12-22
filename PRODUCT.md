@@ -40,6 +40,7 @@ One person who both designs and photographs, presenting each discipline on its o
 - Edward publishes photos by dropping them into a category folder in this GitHub repository. Nothing else is needed.
 - Edward publishes design work the same way (confirmed). Each UI/UX project is a folder in `design/ui-ux/` with its images and short text files: a brief write-up per project, and an optional short note per image. Graphic design pieces are images dropped into `design/graphic/`.
 - A GitHub Action (`.github/workflows/compress.yml`) resizes any image over 500KB to a 1920px long edge and about 500KB, then commits the result.
+- The same action runs `.github/scripts/photo_wall.py`, which makes the small photos in `photography/thumbs/` and the list in `photography/photos.json` that the photography page reads. Neither is edited by hand. GitHub's file list is the page's backup.
 - At runtime the page reads the repository tree from the GitHub API (`Svrachi/edsgallery`, branch `main`) and builds the gallery from whatever it finds.
 - Visitors browse on desktop and mobile, open photos full screen, and contact Edward by email or phone.
 

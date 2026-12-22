@@ -44,6 +44,7 @@
             flex-direction: column;
             border-right: 1px solid #EBEBEB;
             background-color: var(--bg-color);
+            overflow-y: auto; /* short screens can still reach every category */
             z-index: 100;
         }
 
@@ -59,6 +60,8 @@
 
         .home-link:hover,
         .home-link:focus-visible { color: var(--text-color); }
+
+        :focus-visible { outline: 2px solid var(--text-color); outline-offset: 4px; }
 
         header .main-header {
             font-size: 2.5rem;
@@ -113,21 +116,28 @@
             margin: 0;
         }
 
-        nav li {
+        nav li { margin-bottom: 15px; }
+
+        nav button {
+            padding: 0;
+            border: 0;
+            background: none;
+            font: inherit;
+            letter-spacing: inherit;
             font-size: 1rem;
-            margin-bottom: 15px;
+            text-align: left;
             cursor: pointer;
             text-transform: uppercase;
             transition: color 0.3s ease, transform 0.2s ease;
-            color: #888;
+            color: #6A6A6A;
         }
 
-        nav li:hover {
+        nav button:hover {
             color: var(--text-color);
             transform: translateX(5px);
         }
 
-        nav li.active {
+        nav button[aria-pressed="true"] {
             color: var(--text-color);
             font-weight: 500;
         }
@@ -143,7 +153,7 @@
 
         .gallery-container {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
             gap: 40px;
             align-items: start;
         }
@@ -152,7 +162,6 @@
             display: flex;
             flex-direction: column;
             gap: 40px;
-            transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         .gallery-column:nth-child(2) {
@@ -164,7 +173,10 @@
         }
 
         .photo-card {
+            display: block;
             width: 100%;
+            padding: 0;
+            border: 0;
             overflow: hidden;
             background-color: #F0F0F0; 
             opacity: 0;
@@ -184,6 +196,9 @@
             transform: scale(1.03);
         }
 
+        .gallery-note { grid-column: 1 / -1; margin: 0; letter-spacing: -0.2px; }
+        .gallery-note button { margin: 20px 0 0; display: block; }
+
         @keyframes fadeIn {
             to { opacity: 1; }
         }
@@ -202,16 +217,30 @@
             
             /* Animation properties */
             opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-            display: flex;
+            transition: opacity 0.4s ease, display 0.4s allow-discrete, overlay 0.4s allow-discrete;
             align-items: center;
             justify-content: center;
         }
 
-        .modal.active {
+        dialog {
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            box-sizing: border-box;
+            color: var(--text-color);
+        }
+
+        dialog::backdrop { background: none; }
+
+        dialog[open] {
+            display: flex;
             opacity: 1;
-            pointer-events: auto;
+        }
+
+        @starting-style {
+            dialog[open] { opacity: 0; }
         }
 
         .modal-content {
@@ -228,7 +257,7 @@
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .modal.active .modal-content {
+        .modal[open] .modal-content {
             transform: translateY(0) scale(1);
         }
 
@@ -262,13 +291,14 @@
         .contact-label {
             display: block;
             font-size: 0.75rem;
-            color: #888;
+            color: #6A6A6A;
             margin-bottom: 5px;
             text-transform: uppercase;
         }
 
         .contact-info {
             font-size: 1.2rem;
+            letter-spacing: -0.3px;
             color: var(--text-color);
             text-decoration: none;
             border-bottom: 1px solid transparent;
@@ -288,42 +318,25 @@
             width: 100%;
             height: 100%;
             background-color: var(--bg-color);
-            display: flex;
             align-items: center;
             justify-content: center;
             opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .lightbox.active {
-            opacity: 1;
-            pointer-events: auto;
+            transition: opacity 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
         }
 
         .lightbox-img-container {
             position: relative;
-            max-width: 85%;
-            max-height: 85vh;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .lightbox img {
-            max-width: 100%;
-            max-height: 85vh;
-            object-fit: contain;
+            /* As large as fits, never larger than the photo itself */
+            width: min(85vw, 85vh * var(--ratio, 1.5), var(--full, 1920) * 1px);
+            aspect-ratio: var(--ratio, 1.5);
+            height: auto;
             box-shadow: 0 10px 50px rgba(0,0,0,0.1);
-        }
-
-        .lightbox-controls {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
         }
 
         .lightbox-btn {
@@ -365,8 +378,7 @@
 
         /* Responsive Design */
         @media (max-width: 1024px) {
-            .gallery-container { grid-template-columns: repeat(2, 1fr); }
-            .gallery-column:nth-child(3) { display: none; } 
+            .gallery-container { --columns: 2; }
         }
 
         @media (max-width: 768px) {
@@ -384,11 +396,15 @@
                 width: 100%;
                 padding: 40px 20px;
             }
-            .gallery-container { grid-template-columns: 1fr; }
+            .gallery-container { --columns: 1; }
             .gallery-column:nth-child(2) { margin-top: 0; }
             .lightbox-prev { left: 10px; }
             .lightbox-next { right: 10px; }
             .lightbox-close { top: 15px; right: 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation-duration: 0.01s !important; animation-delay: 0s !important; }
         }
     </style>
 </head>
@@ -403,28 +419,28 @@
             <button id="open-modal-btn" class="contact-btn mono">Get in touch</button>
         </header>
 
-        <nav>
+        <nav aria-label="Photo categories">
             <ul class="mono">
-                <li class="active" data-category="all">All / Random</li>
-                <li data-category="Portraits">Portraits</li>
-                <li data-category="Travel">Travel</li>
-                <li data-category="Street">Street</li>
-                <li data-category="Corporate/Events">Corporate / Events</li>
+                <li><button type="button" data-category="all" aria-pressed="true">All / Random</button></li>
+                <li><button type="button" data-category="Portraits" aria-pressed="false">Portraits</button></li>
+                <li><button type="button" data-category="Travel" aria-pressed="false">Travel</button></li>
+                <li><button type="button" data-category="Street" aria-pressed="false">Street</button></li>
+                <li><button type="button" data-category="Corporate/Events" aria-pressed="false">Corporate / Events</button></li>
             </ul>
         </nav>
     </aside>
 
     <main>
         <div class="gallery-container" id="gallery">
-            <!-- Columns will be injected by JavaScript -->
+            <p class="gallery-note" role="status">Loading photos…</p>
         </div>
     </main>
 
     <!-- Contact Modal -->
-    <div id="contact-modal" class="modal">
+    <dialog id="contact-modal" class="modal" aria-labelledby="contact-title">
         <div class="modal-content" id="modal-box">
-            <button class="close-btn" id="close-modal-btn">&times;</button>
-            <h3 class="modal-title">Get in touch</h3>
+            <button class="close-btn" id="close-modal-btn" type="button" aria-label="Close">&times;</button>
+            <h3 class="modal-title" id="contact-title">Get in touch</h3>
             
             <div class="contact-field">
                 <span class="contact-label mono">Email Address</span>
@@ -436,194 +452,208 @@
                 <a href="tel:+639053221078" class="contact-info mono">+63 (905) 322-1078</a>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Lightbox / Image Viewer -->
-    <div id="lightbox" class="lightbox">
-        <button class="lightbox-btn lightbox-close" id="lb-close">&times;</button>
-        <button class="lightbox-btn lightbox-prev" id="lb-prev">&#8592;</button>
-        <div class="lightbox-img-container">
-            <img id="lb-img" src="" alt="Expanded View">
-        </div>
-        <button class="lightbox-btn lightbox-next" id="lb-next">&#8594;</button>
-    </div>
+    <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+        <button class="lightbox-btn lightbox-close" id="lb-close" type="button" aria-label="Close">&times;</button>
+        <button class="lightbox-btn lightbox-prev" id="lb-prev" type="button" aria-label="Previous photo">&#8592;</button>
+        <div class="lightbox-img-container" id="lb-frame"></div>
+        <button class="lightbox-btn lightbox-next" id="lb-next" type="button" aria-label="Next photo">&#8594;</button>
+    </dialog>
 
     <script>
-    // Modal & UI Logic
+    // Contact popup. A <dialog> closes with Escape and keeps the keyboard inside it.
     const modal = document.getElementById("contact-modal");
-    const btn = document.getElementById("open-modal-btn");
-    const closeBtn = document.getElementById("close-modal-btn");
-
-    btn.addEventListener('click', () => modal.classList.add('active'));
-    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
-    });
+    document.getElementById("open-modal-btn").addEventListener('click', () => modal.showModal());
+    document.getElementById("close-modal-btn").addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
 
     /**
-     * THE GITHUB AUTOMATION SCRIPT
-     * This automatically scans your GitHub repo and loads whatever images it finds.
+     * WHERE THE PHOTOS COME FROM
+     * Drop a photo into images/<Category>/ and push. The GitHub action makes a small version
+     * and updates photos.json, which this page reads. GitHub's own file list is only a backup,
+     * and it also picks up photos the action hasn't reached yet.
      */
-    const githubUser = "Svrachi"; // <-- CHANGE THIS
-    const githubRepo = "edsgallery";       // <-- CHANGE THIS
-    const branch = "main"; // Change to "master" if your default branch is master
+    const githubUser = "Svrachi";
+    const githubRepo = "edsgallery";
+    const branch = "main";
+    const folders = { "Portraits": "Portraits", "Travel": "Travel", "Street": "Street", "Corporate": "Corporate/Events" };
 
     const gallery = document.getElementById('gallery');
-    const navItems = document.querySelectorAll('nav li');
-    const numColumns = 3;
-
-    // Lightbox State Variables
-    let currentGalleryArray = [];
-    let currentImageIndex = 0;
+    const navButtons = document.querySelectorAll('nav button');
     const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lb-img');
-    const lbPrev = document.getElementById('lb-prev');
-    const lbNext = document.getElementById('lb-next');
-    const lbClose = document.getElementById('lb-close');
+    const lbFrame = document.getElementById('lb-frame');
 
-    // Shuffle helper
+    let allPhotos = [];
+    let shown = [];          // the photos on the wall, in order
+    let currentIndex = 0;
+    let currentCategory = 'all';
+
+    const url = (path) => '../' + path.split('/').map(encodeURIComponent).join('/');
+    const thumbUrl = (photo) => 'thumbs/' + photo.path.split('/').slice(1).map(encodeURIComponent).join('/') + '.webp';
+
+    function toPhoto(item) {
+        const category = folders[item.path.split('/')[1]];
+        return category ? { path: item.path, w: item.w || 3, h: item.h || 2, small: !!item.w, category } : null;
+    }
+
     function shuffle(array) {
-        let currentIndex = array.length, randomIndex;
-        while (currentIndex !== 0) {
-            randomIndex = Math.floor(Math.random() * currentIndex);
-            currentIndex--;
-            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
         }
         return array;
     }
 
-    function renderGallery(images) {
-        gallery.innerHTML = '';
-        currentGalleryArray = images; 
-        
-        const columns = [];
-        for (let i = 0; i < numColumns; i++) {
-            const col = document.createElement('div');
-            col.className = 'gallery-column';
-            col.dataset.speed = (i === 1) ? '0.1' : (i === 2 ? '0.05' : '0'); 
-            columns.push(col);
-            gallery.appendChild(col);
-        }
+    /* ---------- The wall ---------- */
+    const twoColumns = matchMedia('(max-width: 1024px)');
+    const oneColumn = matchMedia('(max-width: 768px)');
 
-        images.forEach((imgSrc, index) => {
-            const colIndex = index % numColumns;
-            const card = document.createElement('div');
-            card.className = 'photo-card';
-            card.style.animationDelay = `${(index % 6) * 0.1}s`;
+    function photoCard(photo, index) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'photo-card';
+        card.style.animationDelay = `${(index % 6) * 0.1}s`;
 
-            const img = document.createElement('img');
-            img.src = '../' + imgSrc;
-            img.loading = "lazy";
-            
-            card.addEventListener('click', () => openLightbox(index));
-            card.appendChild(img);
-            columns[colIndex].appendChild(card);
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = photo.w;
+        img.height = photo.h;
+        img.alt = photo.alt;
+        img.addEventListener('error', () => {
+            // No small version yet: use the photo itself. Gone altogether: drop the card.
+            if (photo.small) { photo.small = false; img.src = url(photo.path); }
+            else card.remove();
         });
+        img.src = photo.small ? thumbUrl(photo) : url(photo.path);
+
+        card.addEventListener('click', () => openLightbox(shown.indexOf(photo)));
+        card.appendChild(img);
+        return card;
     }
 
-    // Lightbox Functions
+    // Each photo goes to whichever column is shortest, so the columns end together
+    function renderGallery() {
+        const count = oneColumn.matches ? 1 : twoColumns.matches ? 2 : 3;
+        const width = (gallery.clientWidth - 40 * (count - 1)) / count;
+        const columns = Array.from({ length: count }, (_, i) => {
+            const el = document.createElement('div');
+            el.className = 'gallery-column';
+            return { el, height: count === 1 ? 0 : [0, 80, 40][i] };
+        });
+        shown.forEach((photo, index) => {
+            const column = columns.reduce((a, b) => b.height < a.height ? b : a);
+            column.el.appendChild(photoCard(photo, index));
+            column.height += width * photo.h / photo.w + 40;
+        });
+        gallery.replaceChildren(...columns.map(c => c.el));
+        if (!shown.length) note('No photos here yet.');
+    }
+    twoColumns.addEventListener('change', () => shown.length && renderGallery());
+    oneColumn.addEventListener('change', () => shown.length && renderGallery());
+
+    function note(text, retry) {
+        const p = document.createElement('p');
+        p.className = 'gallery-note';
+        p.setAttribute('role', 'status');
+        p.textContent = text;
+        if (retry) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'contact-btn mono';
+            b.textContent = 'Try again';
+            b.addEventListener('click', initPortfolio);
+            p.appendChild(b);
+        }
+        gallery.replaceChildren(p);
+    }
+
+    function showCategory(category) {
+        currentCategory = category;
+        navButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.category === category));
+        shown = category === 'all' ? shuffle([...allPhotos]) : allPhotos.filter(p => p.category === category);
+        renderGallery();
+    }
+    navButtons.forEach(b => b.addEventListener('click', () => {
+        if (!allPhotos.length) return;
+        showCategory(b.dataset.category);
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+
+    /* ---------- The viewer ---------- */
+    function showImage(index) {
+        currentIndex = (index + shown.length) % shown.length;
+        const photo = shown[currentIndex];
+        const img = document.createElement('img');
+        img.alt = photo.alt;
+        const size = (w, h) => { img.style.setProperty('--ratio', w / h); img.style.setProperty('--full', w); };
+        size(photo.w > 3 ? photo.w : 1920, photo.w > 3 ? photo.h : 1280);
+        // The small version shows at once, and the full photo replaces it when it has arrived
+        const full = new Image();
+        full.onload = () => { size(full.naturalWidth, full.naturalHeight); img.src = full.src; };
+        img.src = photo.small ? thumbUrl(photo) : url(photo.path);
+        full.src = url(photo.path);
+        lbFrame.replaceChildren(img);
+    }
     function openLightbox(index) {
-        currentImageIndex = index;
-        lbImg.src = '../' + currentGalleryArray[currentImageIndex];
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden'; 
+        showImage(index);
+        lightbox.showModal();
+        document.body.style.overflow = 'hidden';
     }
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = ''; 
-    }
-    function showNextImage() {
-        currentImageIndex = (currentImageIndex + 1) % currentGalleryArray.length;
-        lbImg.src = '../' + currentGalleryArray[currentImageIndex];
-    }
-    function showPrevImage() {
-        currentImageIndex = (currentImageIndex - 1 + currentGalleryArray.length) % currentGalleryArray.length;
-        lbImg.src = '../' + currentGalleryArray[currentImageIndex];
-    }
-
-    lbClose.addEventListener('click', closeLightbox);
-    lbNext.addEventListener('click', (e) => { e.stopPropagation(); showNextImage(); });
-    lbPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrevImage(); });
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox || e.target.classList.contains('lightbox-img-container')) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('active')) return;
-        if (e.key === 'ArrowRight') showNextImage();
-        if (e.key === 'ArrowLeft') showPrevImage();
-        if (e.key === 'Escape') closeLightbox();
+    lightbox.addEventListener('close', () => { document.body.style.overflow = ''; });
+    document.getElementById('lb-close').addEventListener('click', () => lightbox.close());
+    document.getElementById('lb-next').addEventListener('click', () => showImage(currentIndex + 1));
+    document.getElementById('lb-prev').addEventListener('click', () => showImage(currentIndex - 1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target === lbFrame) lightbox.close(); });
+    lightbox.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+        if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
     });
 
-    // Parallax Effect
-    window.addEventListener('scroll', () => {
-        if (window.innerWidth <= 768) return; 
-        const scrollY = window.scrollY;
-        document.querySelectorAll('.gallery-column').forEach((col) => {
-            const speed = parseFloat(col.dataset.speed);
-            col.style.transform = `translateY(${speed > 0 ? scrollY * speed * -1 : scrollY * 0.02}px)`;
-        });
-    });
-
-    /**
-     * FETCH DATA AND INITIALIZE
-     */
-    async function initPortfolio() {
-        // Ping the GitHub API for the entire file tree
-        const treeUrl = `https://api.github.com/repos/${githubUser}/${githubRepo}/git/trees/${branch}?recursive=1`;
-        
-        let photos = {
-            "Portraits": [],
-            "Travel": [],
-            "Street": [],
-            "Corporate/Events": []
-        };
-        let allPhotos = [];
-
-        try {
-            const response = await fetch(treeUrl);
-            const data = await response.json();
-
-            // Sift through the repo looking for images in our designated folders
-            if (data.tree) {
-                data.tree.forEach(item => {
-                    if (item.type === "blob" && item.path.startsWith("images/")) {
-                        // Check if it's an image file
-                        if (item.path.match(/\.(jpg|jpeg|png|webp)$/i)) {
-                            // Assign to the correct category
-                            if (item.path.includes("Portraits/")) photos["Portraits"].push(item.path);
-                            else if (item.path.includes("Travel/")) photos["Travel"].push(item.path);
-                            else if (item.path.includes("Street/")) photos["Street"].push(item.path);
-                            else if (item.path.includes("Corporate/")) photos["Corporate/Events"].push(item.path);
-                        }
-                    }
-                });
-            }
-
-            // Combine all arrays for the default "Random" view
-            allPhotos = [...photos["Portraits"], ...photos["Travel"], ...photos["Street"], ...photos["Corporate/Events"]];
-
-            // Setup Navigation Listeners now that data is loaded
-            navItems.forEach(item => {
-                item.addEventListener('click', (e) => {
-                    navItems.forEach(nav => nav.classList.remove('active'));
-                    e.target.classList.add('active');
-                    const category = e.target.getAttribute('data-category');
-                    renderGallery(category === 'all' ? shuffle([...allPhotos]) : (photos[category] || []));
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-            });
-
-            // Initial render
-            renderGallery(shuffle([...allPhotos]));
-
-        } catch (error) {
-            console.error("Failed to load images from GitHub:", error);
-            gallery.innerHTML = "<p>Error loading gallery. Please ensure the GitHub repository details are correct.</p>";
+    /* ---------- Loading ---------- */
+    async function fromList() {
+        const res = await fetch('photos.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`photos.json: ${res.status}`);
+        return res.json();
+    }
+    async function fromGitHub() {
+        const res = await fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/git/trees/${branch}?recursive=1`);
+        if (!res.ok) throw new Error(`GitHub: ${res.status}`);
+        return (await res.json()).tree.filter(i => i.type === 'blob' && /^images\/.+\.(jpe?g|png|webp)$/i.test(i.path));
+    }
+    function usePhotos(items) {
+        allPhotos = items.map(toPhoto).filter(Boolean);
+        for (const category of Object.values(folders)) {
+            const group = allPhotos.filter(p => p.category === category);
+            group.forEach((p, i) => { p.alt = `${category.replace('/', ' and ')} photo ${i + 1} of ${group.length}`; });
         }
     }
 
-    // Run the startup function
+    async function initPortfolio() {
+        note('Loading photos…');
+        const github = fromGitHub().catch(error => { console.warn(error); return []; });
+        let items = await fromList().catch(error => { console.warn(error); return []; });
+        const listed = items.length > 0;
+        if (!listed) items = await github;
+        if (!items.length) return note("The photos couldn't load right now. Please try again in a moment.", true);
+        usePhotos(items);
+        showCategory(currentCategory);
+        if (!listed) return;
+
+        // Photos pushed so recently that they aren't in the list yet join the end of the wall
+        const known = new Set(items.map(i => i.path));
+        const fresh = (await github).filter(i => !known.has(i.path));
+        if (!fresh.length) return;
+        const order = new Map(shown.map((p, i) => [p.path, i]));
+        usePhotos([...items, ...fresh]);
+        shown = allPhotos.filter(p => currentCategory === 'all' || p.category === currentCategory)
+            .sort((a, b) => (order.get(a.path) ?? Infinity) - (order.get(b.path) ?? Infinity) || 0);
+        if (!lightbox.open) renderGallery();
+    }
+
     initPortfolio();
-</script>
+    </script>
 </body>
 </html>
