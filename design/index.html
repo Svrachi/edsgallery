@@ -90,8 +90,9 @@
   .frame::after, .project figure button::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(17 17 17 / .12); pointer-events: none; }
   .main { width: var(--w); height: 100%; transition: width .6s var(--ease); }
   .on .frame::after { border-color: transparent; }
-  /* Images on a plain backdrop are never cropped: the backdrop just carries on around them */
-  .plain .frame:not(.set, .tall) img { object-fit: contain; object-position: 50% 50%; }
+  /* Images on a plain backdrop can stretch wide without cropping: the backdrop just carries on around them */
+  .plain .frame:not(.set, .tall) img { object-position: 50% 50%; }
+  .plain .thumbs .frame:not(.tall) img, .solo .plain .main:not(.set) img { object-fit: contain; }
   /* The other images, waiting out of sight until the work opens. Whichever is pointed at shows large. */
   .thumbs { flex: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 8px; width: calc(var(--w) + 2 * var(--gap)); height: 100%; padding-left: 8px; background: var(--paper); }
   .thumbs .frame:only-child, .thumbs .frame:first-child:nth-last-child(2), .thumbs .frame:first-child:nth-last-child(2) + .frame, .thumbs .frame:first-child:nth-last-child(3) { grid-column: 1 / -1; }
@@ -530,9 +531,11 @@ function workCard(p) {
   let wait = 0, pick = 0;
   b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(preview, 90, p, b); });
   b.addEventListener('pointerover', e => {
-    const t = e.pointerType === 'mouse' && b.classList.contains('on') && e.target.closest('.thumbs .frame');
+    if (e.pointerType !== 'mouse' || !b.classList.contains('on')) return;
+    const t = e.target.closest('.thumbs .frame');
     clearTimeout(pick);
-    if (t) pick = setTimeout(b.showImage, 80, +t.dataset.i);
+    // Off the thumbnails, the first image comes back. The longer wait covers the gaps between them.
+    pick = t ? setTimeout(b.showImage, 80, +t.dataset.i) : setTimeout(b.showImage, 140, 0);
   });
   b.addEventListener('pointerleave', () => { clearTimeout(wait); clearTimeout(pick); endPreview(); });
   b.addEventListener('focus', () => b.matches(':focus-visible') && preview(p, b));
